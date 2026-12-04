@@ -77,7 +77,11 @@ const hardware = [
                 </dt>
                 <dd class="tier-tools">
                   {tier.tools.map((tool) => (
-                    <a class="tool" href={tool.href} {...external}>
+                    <a
+                      class:list={['tool', { slipping: tool.slipping }]}
+                      href={tool.href}
+                      {...external}
+                    >
                       {'image' in tool.mark ? (
                         <img
                           class="tool-icon"
@@ -190,7 +194,8 @@ const hardware = [
     align-items: flex-start;
     min-height: 4.75rem;
     margin: 0;
-    padding: 0.5rem;
+    padding: var(--tools-pad);
+    --tools-pad: 0.5rem;
   }
 
   .tool {
@@ -228,6 +233,14 @@ const hardware = [
   }
   .tool:hover .tool-icon {
     transform: translateY(-2px);
+  }
+  /* Centred on the line between its tier and the next one, tipping over */
+  .tool.slipping {
+    translate: 0 calc(50% + var(--tools-pad));
+    rotate: 30deg;
+  }
+  .tier:has(.slipping) + .tier .tier-empty {
+    margin-left: 6.125rem;
   }
   .tool-name {
     font-size: 0.75rem;
@@ -341,7 +354,7 @@ const hardware = [
     }
     .tier-tools {
       min-height: 0;
-      padding: 0.375rem;
+      --tools-pad: 0.375rem;
     }
     .tool {
       width: 25%;
@@ -356,6 +369,13 @@ const hardware = [
     }
     .tier-empty {
       padding-block: 0.625rem;
+    }
+    /* Keep clear of the next tier's letter and caption */
+    .tool.slipping {
+      margin-inline: auto 0.75rem;
+    }
+    .tier:has(.slipping) + .tier .tier-empty {
+      margin-left: 0;
     }
     .tier-note {
       flex-basis: 100%;

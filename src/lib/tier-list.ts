@@ -1,7 +1,13 @@
 /** A full-bleed square app icon, or a glyph drawn on a solid tile */
 type Mark = { image: string } | { icon: string; fg: string; bg: string }
 
-export type Tool = { name: string; href: string; mark: Mark }
+export type Tool = {
+  name: string
+  href: string
+  mark: Mark
+  /** Tilted over the line into the tier below: on its way down */
+  slipping?: boolean
+}
 
 export type Tier = {
   rank: string
@@ -100,6 +106,7 @@ export const tiers: Tier[] = [
         name: 'Codex',
         href: 'https://openai.com/codex/',
         mark: { icon: 'simple-icons:openai', fg: '#fff', bg: '#0d0d0d' },
+        slipping: true,
       },
     ],
   },
