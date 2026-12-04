@@ -9,6 +9,8 @@ export type Tier = {
   /** Tier hue; the rank cell derives its tint and text color from it */
   color: string
   tools: Tool[]
+  /** Short aside shown at the end of the row */
+  note?: string
 }
 
 const logo = (name: string) => ({ image: `/static/logos/stack/${name}.png` })
@@ -125,5 +127,7 @@ export const dropped: Tier = {
   tools: [
     { name: 'Zeron', href: 'https://zeron.sh/', mark: logo('zeron') },
     { name: 'Capy', href: 'https://capy.ai/', mark: logo('capy') },
+    { name: 'Zen', href: 'https://zen-browser.app/', mark: logo('zen') },
   ],
+  note: "dropped ≠ bad, just doesn't fit my workflow rn",
 }

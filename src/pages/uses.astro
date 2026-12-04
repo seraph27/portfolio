@@ -101,6 +101,7 @@ const hardware = [
                   {tier.tools.length === 0 && (
                     <span class="tier-empty">nothing yet</span>
                   )}
+                  {tier.note && <span class="tier-note">{tier.note}</span>}
                 </dd>
               </div>
             ))}
@@ -234,10 +235,15 @@ const hardware = [
     line-height: 1.2;
     text-align: center;
   }
-  .tier-empty {
+  .tier-empty,
+  .tier-note {
     padding-inline: 0.625rem;
     font-size: 0.75rem;
     color: var(--color-muted-foreground);
+  }
+  .tier-note {
+    align-self: center;
+    margin-left: auto;
   }
 
   /* Hardware: the label sits in the rank column, chips in the tool column */
@@ -350,6 +356,10 @@ const hardware = [
     }
     .tier-empty {
       padding-block: 0.625rem;
+    }
+    .tier-note {
+      flex-basis: 100%;
+      padding-block: 0.25rem 0.5rem;
     }
     .hardware {
       gap: 0.625rem;
