@@ -162,13 +162,61 @@ export function getContributions() {
   return cached
 }
 
-/** Splits a conventional commit title: "fix(desktop): x" -> fix, desktop, X */
-export function parseTitle(title: string) {
-  const m = title.match(/^(\w+)(?:\(([^)]*)\))?!?:\s*(.+)$/)
-  const text = m ? m[3] : title
-  return {
-    kind: m?.[1].toLowerCase(),
-    scope: m?.[2],
-    text: text.charAt(0).toUpperCase() + text.slice(1),
+/** A repo's merged PRs on GitHub, optionally only those merged in a range */
+export function mergedPRsUrl(repo: string, merged?: string) {
+  const q = `is:pr is:merged author:${AUTHOR}${merged ? ` merged:${merged}` : ''}`
+  return `https://github.com/${repo}/pulls?q=${encodeURIComponent(q)}`
+}
+
+/** "fix(desktop): show a thing" -> "show a thing" */
+export const prSummary = (title: string) =>
+  title.replace(/^\w+(\([^)]*\))?!?:\s*/, '')
+
+// PRs named first in a month's news line; otherwise the newest feats lead
+const HIGHLIGHTS = new Set(['nuphos/nuphos#377', 'nuphos/nuphos#664'])
+
+export interface MonthOfPRs {
+  /** YYYY-MM, the month the PRs were merged (UTC) */
+  month: string
+  /** The month's newest merge, which orders repos within a month */
+  date: string
+  repo: string
+  count: number
+  /** Every PR merged into this repo that month */
+  url: string
+  headlines: OpenSourcePR[]
+}
+
+/** One news entry per repo and month: merged PRs only, newest month first */
+export function monthsOfPRs(repos: OpenSourceRepo[], headlines = 2) {
+  const months: MonthOfPRs[] = []
+  for (const repo of repos) {
+    const byMonth = new Map<string, OpenSourcePR[]>()
+    for (const pr of repo.prs) {
+      if (pr.state !== 'merged') continue
+      const month = pr.date.slice(0, 7)
+      byMonth.set(month, [...(byMonth.get(month) ?? []), pr])
+    }
+    for (const [month, prs] of byMonth) {
+      const [y, m] = month.split('-').map(Number)
+      const last = new Date(Date.UTC(y, m, 0)).getUTCDate()
+      const rank = (p: OpenSourcePR) =>
+        HIGHLIGHTS.has(`${repo.name}#${p.number}`)
+          ? 0
+          : p.title.startsWith('feat')
+            ? 1
+            : 2
+      months.push({
+        month,
+        date: prs.reduce((d, p) => (p.date > d ? p.date : d), ''),
+        repo: repo.name,
+        count: prs.length,
+        url: mergedPRsUrl(repo.name, `${month}-01..${month}-${last}`),
+        headlines: prs
+          .sort((a, b) => rank(a) - rank(b) || newestFirst(a, b))
+          .slice(0, headlines),
+      })
+    }
   }
+  return months.sort(newestFirst)
 }
