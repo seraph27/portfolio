@@ -1,0 +1,293 @@
+[
+  {
+    "name": "nuphos/nuphos",
+    "url": "https://github.com/nuphos/nuphos",
+    "description": "Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.",
+    "stars": 899,
+    "avatar": "https://avatars.githubusercontent.com/u/335778169?v=4",
+    "prs": [
+      {
+        "number": 4872,
+        "title": "fix(desktop): show a picked effort level while it is saved",
+        "url": "https://github.com/nuphos/nuphos/pull/4872",
+        "state": "merged",
+        "date": "2026-12-08T17:29:26Z"
+      },
+      {
+        "number": 3968,
+        "title": "feat(desktop): copy chat images to the clipboard",
+        "url": "https://github.com/nuphos/nuphos/pull/3968",
+        "state": "open",
+        "date": "2026-11-19T18:04:40Z"
+      },
+      {
+        "number": 712,
+        "title": "fix(agent): retry queued inputs after runtime refusal",
+        "url": "https://github.com/nuphos/nuphos/pull/712",
+        "state": "merged",
+        "date": "2026-10-22T00:18:18Z"
+      },
+      {
+        "number": 711,
+        "title": "fix(agent): retain mid-turn corrections in conversation reads",
+        "url": "https://github.com/nuphos/nuphos/pull/711",
+        "state": "merged",
+        "date": "2026-10-22T00:18:18Z"
+      },
+      {
+        "number": 706,
+        "title": "fix(desktop): reveal nested tool targets in chat",
+        "url": "https://github.com/nuphos/nuphos/pull/706",
+        "state": "merged",
+        "date": "2026-10-21T22:41:55Z"
+      },
+      {
+        "number": 665,
+        "title": "feat(desktop): show local page thumbnails in preview cards",
+        "url": "https://github.com/nuphos/nuphos/pull/665",
+        "state": "merged",
+        "date": "2026-10-21T22:10:51Z"
+      },
+      {
+        "number": 663,
+        "title": "feat(desktop): group routine agent activity",
+        "url": "https://github.com/nuphos/nuphos/pull/663",
+        "state": "merged",
+        "date": "2026-10-21T22:08:18Z"
+      },
+      {
+        "number": 703,
+        "title": "fix(desktop): save committed effort before the picker closes",
+        "url": "https://github.com/nuphos/nuphos/pull/703",
+        "state": "merged",
+        "date": "2026-10-21T22:00:34Z"
+      },
+      {
+        "number": 698,
+        "title": "fix(desktop): preview chat-linked local media from this computer",
+        "url": "https://github.com/nuphos/nuphos/pull/698",
+        "state": "merged",
+        "date": "2026-10-21T22:00:34Z"
+      },
+      {
+        "number": 664,
+        "title": "feat(desktop): zoom and pan long image previews",
+        "url": "https://github.com/nuphos/nuphos/pull/664",
+        "state": "merged",
+        "date": "2026-10-21T21:30:05Z"
+      },
+      {
+        "number": 550,
+        "title": "feat: upload a profile photo instead of pasting a Google avatar URL",
+        "url": "https://github.com/nuphos/nuphos/pull/550",
+        "state": "merged",
+        "date": "2026-10-20T01:30:48Z"
+      },
+      {
+        "number": 447,
+        "title": "fix(desktop): turn rail follow-ups from #376 review",
+        "url": "https://github.com/nuphos/nuphos/pull/447",
+        "state": "merged",
+        "date": "2026-10-20T01:30:48Z"
+      },
+      {
+        "number": 548,
+        "title": "fix(desktop): titlebar crumb menus open on hover",
+        "url": "https://github.com/nuphos/nuphos/pull/548",
+        "state": "merged",
+        "date": "2026-10-20T01:27:52Z"
+      },
+      {
+        "number": 547,
+        "title": "fix(desktop): connector rows open their detail view, with no menus",
+        "url": "https://github.com/nuphos/nuphos/pull/547",
+        "state": "merged",
+        "date": "2026-10-20T01:27:52Z"
+      },
+      {
+        "number": 543,
+        "title": "fix(desktop): chip titles keep their descenders; sidebar Search aligns with the nav rows",
+        "url": "https://github.com/nuphos/nuphos/pull/543",
+        "state": "merged",
+        "date": "2026-10-19T19:19:28Z"
+      },
+      {
+        "number": 374,
+        "title": "feat(desktop): chat summary panel beside the transcript",
+        "url": "https://github.com/nuphos/nuphos/pull/374",
+        "state": "merged",
+        "date": "2026-10-19T19:06:43Z"
+      },
+      {
+        "number": 408,
+        "title": "fix(agent): a retried fork import checks skipped chunks against the stored count",
+        "url": "https://github.com/nuphos/nuphos/pull/408",
+        "state": "merged",
+        "date": "2026-10-18T06:06:47Z"
+      },
+      {
+        "number": 352,
+        "title": "feat(desktop): open a command menu when typing / in the composer",
+        "url": "https://github.com/nuphos/nuphos/pull/352",
+        "state": "merged",
+        "date": "2026-10-16T22:37:22Z"
+      },
+      {
+        "number": 375,
+        "title": "feat(desktop): one-click cards for local URLs, PRs, sub-threads and triggers",
+        "url": "https://github.com/nuphos/nuphos/pull/375",
+        "state": "merged",
+        "date": "2026-10-16T22:09:34Z"
+      },
+      {
+        "number": 353,
+        "title": "fix(connectors): GitHub card review follow-ups from #313",
+        "url": "https://github.com/nuphos/nuphos/pull/353",
+        "state": "merged",
+        "date": "2026-10-16T17:23:44Z"
+      },
+      {
+        "number": 376,
+        "title": "feat(desktop): turn rail shows the turns on screen and a fuller preview",
+        "url": "https://github.com/nuphos/nuphos/pull/376",
+        "state": "merged",
+        "date": "2026-10-16T16:52:41Z"
+      },
+      {
+        "number": 350,
+        "title": "feat(desktop): find pages and actions in the ⌘K search",
+        "url": "https://github.com/nuphos/nuphos/pull/350",
+        "state": "merged",
+        "date": "2026-10-16T16:44:21Z"
+      },
+      {
+        "number": 377,
+        "title": "feat(desktop): edit a sent message and run it again",
+        "url": "https://github.com/nuphos/nuphos/pull/377",
+        "state": "merged",
+        "date": "2026-10-16T16:17:22Z"
+      },
+      {
+        "number": 351,
+        "title": "feat(desktop): animate closing a dock tab",
+        "url": "https://github.com/nuphos/nuphos/pull/351",
+        "state": "merged",
+        "date": "2026-10-16T16:15:29Z"
+      },
+      {
+        "number": 316,
+        "title": "feat(desktop): keyboard shortcuts for the chat actions menu",
+        "url": "https://github.com/nuphos/nuphos/pull/316",
+        "state": "merged",
+        "date": "2026-10-16T05:20:40Z"
+      },
+      {
+        "number": 392,
+        "title": "fix(agent): copy a long fork's history in chunks, and send a message queued on a failed fork",
+        "url": "https://github.com/nuphos/nuphos/pull/392",
+        "state": "merged",
+        "date": "2026-10-15T06:34:44Z"
+      },
+      {
+        "number": 359,
+        "title": "feat(desktop): group the @ menu and tell same-named devices apart",
+        "url": "https://github.com/nuphos/nuphos/pull/359",
+        "state": "merged",
+        "date": "2026-10-15T01:56:00Z"
+      },
+      {
+        "number": 349,
+        "title": "feat(agent): connect integrations from an in-chat card",
+        "url": "https://github.com/nuphos/nuphos/pull/349",
+        "state": "merged",
+        "date": "2026-10-15T01:52:40Z"
+      },
+      {
+        "number": 354,
+        "title": "fix(desktop): send a forked chat's first message",
+        "url": "https://github.com/nuphos/nuphos/pull/354",
+        "state": "merged",
+        "date": "2026-10-15T01:07:03Z"
+      },
+      {
+        "number": 315,
+        "title": "fix(desktop): hide the session menu on a fork that has not been saved",
+        "url": "https://github.com/nuphos/nuphos/pull/315",
+        "state": "merged",
+        "date": "2026-10-14T09:06:18Z"
+      },
+      {
+        "number": 314,
+        "title": "fix(desktop): open typed URLs from the dock New Tab in a Browser tab",
+        "url": "https://github.com/nuphos/nuphos/pull/314",
+        "state": "merged",
+        "date": "2026-10-14T09:06:18Z"
+      },
+      {
+        "number": 313,
+        "title": "fix(connectors): show GitHub installations on the connected card",
+        "url": "https://github.com/nuphos/nuphos/pull/313",
+        "state": "merged",
+        "date": "2026-10-14T09:03:48Z"
+      },
+      {
+        "number": 302,
+        "title": "feat(desktop): fork and copy actions in the titlebar session menu",
+        "url": "https://github.com/nuphos/nuphos/pull/302",
+        "state": "merged",
+        "date": "2026-10-14T05:40:19Z"
+      },
+      {
+        "number": 304,
+        "title": "fix(agent): end a stopped turn with a stop line instead of \"(no response)\"",
+        "url": "https://github.com/nuphos/nuphos/pull/304",
+        "state": "merged",
+        "date": "2026-10-14T05:22:14Z"
+      },
+      {
+        "number": 301,
+        "title": "feat(desktop): add a turn rail beside the conversation transcript",
+        "url": "https://github.com/nuphos/nuphos/pull/301",
+        "state": "merged",
+        "date": "2026-10-14T05:11:41Z"
+      },
+      {
+        "number": 300,
+        "title": "feat(desktop): session actions menu in the titlebar",
+        "url": "https://github.com/nuphos/nuphos/pull/300",
+        "state": "merged",
+        "date": "2026-10-14T05:11:41Z"
+      },
+      {
+        "number": 291,
+        "title": "fix(agent): stop grouped tool rows shimmering after a turn ends",
+        "url": "https://github.com/nuphos/nuphos/pull/291",
+        "state": "merged",
+        "date": "2026-10-14T03:03:43Z"
+      },
+      {
+        "number": 292,
+        "title": "feat(desktop): archive the open session from its titlebar",
+        "url": "https://github.com/nuphos/nuphos/pull/292",
+        "state": "merged",
+        "date": "2026-10-14T02:55:52Z"
+      }
+    ]
+  },
+  {
+    "name": "jktrn/enscribe.dev",
+    "url": "https://github.com/jktrn/enscribe.dev",
+    "description": "My personal website, built with Astro, CSS, and love.",
+    "stars": 618,
+    "avatar": "https://avatars.githubusercontent.com/u/71956291?v=4",
+    "prs": [
+      {
+        "number": 3,
+        "title": "fix: codeblocks copied line numbers",
+        "url": "https://github.com/jktrn/enscribe.dev/pull/3",
+        "state": "merged",
+        "date": "2024-04-09T03:50:46Z"
+      }
+    ]
+  }
+]

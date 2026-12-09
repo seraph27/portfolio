@@ -1,0 +1,42 @@
+# Keeps the home page's open source list current. Once a day it asks GitHub
+# for seraph27's PRs in other people's public repos and commits the snapshot
+# only when the PR list changed; that push is what makes Vercel redeploy.
+name: Refresh open source
+
+on:
+  schedule:
+    - cron: '23 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-open-source
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Fetch contributions
+        run: bun scripts/refresh-open-source.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if the list changed
+        run: |
+          if git diff --quiet -- src/data/open-source.json; then
+            echo 'No new contributions'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/open-source.json
+          git commit -m 'chore(open-source): refresh contributions'
+          git push

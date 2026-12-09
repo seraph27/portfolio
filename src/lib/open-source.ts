@@ -1,0 +1,174 @@
+// Open source contributions: pull requests seraph27 authored in public repos
+// someone else owns. Fetched from GitHub at build time; the committed snapshot
+// covers rate-limited or offline builds, and a daily workflow
+// (.github/workflows/refresh-open-source.yml) keeps it current.
+// No Astro imports here, so `bun scripts/refresh-open-source.ts` can reuse it.
+import snapshot from '@/data/open-source.json'
+
+const AUTHOR = 'seraph27'
+// Own accounts and work (LunaBill) are not open source contributions
+const SCOPE = `author:${AUTHOR} -user:seraph27 -user:rexchao67 -org:LunaBill is:public`
+const QUERIES = {
+  merged: `is:pr is:merged ${SCOPE}`,
+  open: `is:pr is:open ${SCOPE}`,
+} as const
+
+export interface OpenSourcePR {
+  number: number
+  title: string
+  url: string
+  state: 'merged' | 'open'
+  /** merge date for merged PRs, opening date for open ones */
+  date: string
+}
+
+export interface OpenSourceRepo {
+  name: string
+  url: string
+  description: string | null
+  stars: number
+  avatar: string
+  prs: OpenSourcePR[]
+}
+
+interface SearchItem {
+  number: number
+  title: string
+  html_url: string
+  created_at: string
+  repository_url: string
+  pull_request?: { merged_at: string | null }
+}
+
+interface SearchPage {
+  total_count: number
+  incomplete_results: boolean
+  items: SearchItem[]
+}
+
+async function gh<T>(path: string, token?: string): Promise<T> {
+  const res = await fetch(`https://api.github.com${path}`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'seraph.tw-build',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!res.ok) throw new Error(`GitHub ${res.status} for ${path}`)
+  return res.json() as Promise<T>
+}
+
+async function search(q: string, token?: string) {
+  const items: SearchItem[] = []
+  for (let page = 1; page <= 10; page++) {
+    const res = await gh<SearchPage>(
+      `/search/issues?q=${encodeURIComponent(q)}&per_page=100&page=${page}`,
+      token,
+    )
+    // A partial result would quietly drop PRs; let the caller fall back
+    if (res.incomplete_results) throw new Error('GitHub search was incomplete')
+    items.push(...res.items)
+    if (items.length >= res.total_count || res.items.length < 100) break
+  }
+  return items
+}
+
+const newestFirst = (a: { date: string }, b: { date: string }) =>
+  b.date.localeCompare(a.date)
+
+export async function fetchContributions(
+  token?: string,
+): Promise<OpenSourceRepo[]> {
+  const [merged, open] = await Promise.all([
+    search(QUERIES.merged, token),
+    search(QUERIES.open, token),
+  ])
+
+  const byRepo = new Map<string, OpenSourcePR[]>()
+  const add = (item: SearchItem, state: OpenSourcePR['state']) => {
+    const name = item.repository_url.replace(
+      'https://api.github.com/repos/',
+      '',
+    )
+    const date =
+      state === 'merged' ? item.pull_request?.merged_at : item.created_at
+    if (!date) return
+    const prs = byRepo.get(name) ?? []
+    prs.push({
+      number: item.number,
+      title: item.title.trim(),
+      url: item.html_url,
+      state,
+      date,
+    })
+    byRepo.set(name, prs)
+  }
+  merged.forEach((item) => add(item, 'merged'))
+  open.forEach((item) => add(item, 'open'))
+
+  const repos = await Promise.all(
+    [...byRepo].map(async ([name, prs]) => {
+      const repo = await gh<{
+        html_url: string
+        description: string | null
+        stargazers_count: number
+        owner: { avatar_url: string }
+      }>(`/repos/${name}`, token)
+      return {
+        name,
+        url: repo.html_url,
+        description: repo.description,
+        stars: repo.stargazers_count,
+        avatar: repo.owner.avatar_url,
+        // One timeline, newest first; open PRs sit at their opening date
+        prs: prs.sort(newestFirst),
+      }
+    }),
+  )
+  // The repo with the latest merged PR leads
+  const latest = (r: OpenSourceRepo) =>
+    r.prs.find((p) => p.state === 'merged')?.date ?? ''
+  return repos.sort((a, b) => latest(b).localeCompare(latest(a)))
+}
+
+export const snapshotRepos = snapshot as OpenSourceRepo[]
+
+export const mergedCount = (repos: OpenSourceRepo[]) =>
+  repos.reduce(
+    (n, r) => n + r.prs.filter((p) => p.state === 'merged').length,
+    0,
+  )
+
+let cached: Promise<OpenSourceRepo[]> | undefined
+
+/** Live list when GitHub answers, otherwise the committed snapshot */
+export function getContributions() {
+  cached ??= fetchContributions(process.env.GITHUB_TOKEN)
+    .then((repos) => {
+      // Zero merged PRs is a GitHub hiccup, not a real answer
+      if (mergedCount(repos) === 0 && mergedCount(snapshotRepos) > 0) {
+        throw new Error('GitHub returned no merged PRs')
+      }
+      return repos
+    })
+    .catch((err: unknown) => {
+      console.warn(
+        `[open-source] using the committed snapshot: ${err instanceof Error ? err.message : err}`,
+      )
+      return snapshotRepos
+    })
+  return cached
+}
+
+/** Splits a conventional commit title: "fix(desktop): x" -> fix, desktop, X */
+export function parseTitle(title: string) {
+  const m = title.match(/^(\w+)(?:\(([^)]*)\))?!?:\s*(.+)$/)
+  const text = m ? m[3] : title
+  return {
+    kind: m?.[1].toLowerCase(),
+    scope: m?.[2],
+    text: text.charAt(0).toUpperCase() + text.slice(1),
+  }
+}

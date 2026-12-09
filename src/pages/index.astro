@@ -3,7 +3,29 @@ import Anime3x3 from '@/components/Anime3x3.astro'
 import PageHead from '@/components/PageHead.astro'
 import WhiteBoxLogo from '@/components/WhiteBoxLogo.astro'
 import Layout from '@/layouts/Layout.astro'
+import { getContributions, mergedCount, parseTitle } from '@/lib/open-source'
 import { Icon } from 'astro-icon/components'
+
+// Open source: refreshed from GitHub on every build, see lib/open-source.ts
+const repos = await getContributions()
+const ossMerged = mergedCount(repos)
+const ossSearch = `https://github.com/search?type=pullrequests&q=${encodeURIComponent('is:pr is:merged author:seraph27 -user:seraph27 -org:LunaBill is:public')}`
+// PRs shown per repo before the "earlier" fold
+const ossShown = 4
+const kindTag: Record<string, string> = {
+  feat: 'tag-green',
+  fix: 'tag-orange',
+  perf: 'tag-purple',
+  docs: 'tag-blue',
+  refactor: 'tag-teal',
+}
+const prDate = (iso: string) => iso.slice(0, 10).replaceAll('-', '/')
+const stars = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  maximumFractionDigits: 1,
+})
+const avatar = (url: string) => `${url}${url.includes('?') ? '&' : '?'}s=48`
+
 
 const links = [
   {
@@ -290,6 +312,153 @@ const pages = [
         </details>
       </section>
 
+      {
+        repos.length > 0 && (
+          <section class="oss mt-10" aria-labelledby="oss-heading">
+            <h2
+              id="oss-heading"
+              class="font-display mb-3 flex scroll-mt-20 items-center gap-1.5 text-base font-semibold"
+            >
+              <span aria-hidden="true">🌱</span> Open source
+              <a
+                href={ossSearch}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="oss-total"
+              >
+                {ossMerged} merged PRs
+                <Icon name="lucide:arrow-up-right" class="size-3" />
+              </a>
+            </h2>
+
+            <div class="flex flex-col gap-3">
+              {repos.map((repo, r) => {
+                const [owner, name] = repo.name.split('/')
+                const merged = repo.prs.filter((p) => p.state === 'merged')
+                const parts = [
+                  repo.prs.slice(0, ossShown),
+                  repo.prs.slice(ossShown),
+                ]
+                return (
+                  <article class="oss-repo">
+                    <header class="oss-head">
+                      <img
+                        src={avatar(repo.avatar)}
+                        alt=""
+                        width="20"
+                        height="20"
+                        loading="lazy"
+                        class="oss-avatar"
+                      />
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="oss-name"
+                      >
+                        <span class="oss-owner">{owner}/</span>
+                        <span>{name}</span>
+                      </a>
+                      <span class="oss-stars" title={`${repo.stars} stars`}>
+                        <Icon name="lucide:star" class="size-3" />
+                        {stars.format(repo.stars)}
+                      </span>
+                      <span class="oss-count">{merged.length} merged</span>
+                    </header>
+                    {repo.description && (
+                      <p class="oss-desc">{repo.description}</p>
+                    )}
+
+                    {parts.map((prs, part) => {
+                      if (prs.length === 0) return null
+                      const list = (
+                        <ol
+                          class:list={[
+                            'news',
+                            {
+                              'news-main': part === 0,
+                              single: repo.prs.length === 1,
+                            },
+                          ]}
+                          role="list"
+                        >
+                          {prs.map((pr, i) => {
+                            const { kind, text } = parseTitle(pr.title)
+                            const isLast =
+                              part === parts.length - 1 || parts[1].length === 0
+                            return (
+                              <li
+                                class:list={{
+                                  review: pr.state === 'open',
+                                  latest: r === 0 && pr === merged[0],
+                                  end: isLast && i === prs.length - 1,
+                                }}
+                              >
+                                <time datetime={pr.date}>
+                                  {prDate(pr.date)}
+                                </time>
+                                <span class="rail" />
+                                <p>
+                                  {kind && (
+                                    <span
+                                      class:list={[
+                                        'tag oss-kind',
+                                        kindTag[kind],
+                                      ]}
+                                    >
+                                      {kind}
+                                    </span>
+                                  )}{' '}
+                                  <a
+                                    href={pr.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="news-link"
+                                  >
+                                    {text}
+                                  </a>{' '}
+                                  <span class="oss-num">#{pr.number}</span>
+                                  {pr.state === 'open' && (
+                                    <span class="tag tag-gold oss-review">
+                                      in review
+                                    </span>
+                                  )}
+                                </p>
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      )
+                      return part === 0 ? (
+                        list
+                      ) : (
+                        <details class="news-more">
+                          <summary>
+                            <span />
+                            <span class="rail" />
+                            <span class="news-toggle">
+                              <span class="when-closed">
+                                {prs.length} earlier
+                              </span>
+                              <span class="when-open">hide earlier</span>
+                              <Icon
+                                name="lucide:chevron-down"
+                                class="size-3.5"
+                              />
+                            </span>
+                          </summary>
+                          {list}
+                        </details>
+                      )
+                    })}
+                  </article>
+                )
+              })}
+            </div>
+          </section>
+        )
+      }
+
       <Anime3x3 class="mt-10 max-w-64 md:hidden" />
     </div>
   </section>
@@ -503,12 +672,157 @@ const pages = [
     display: none;
   }
 
+  /* Open source: one card per repo, its PRs on the news timeline */
+  .oss-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted-foreground);
+    transition: color 0.15s ease;
+  }
+  .oss-total:hover {
+    color: var(--foreground);
+  }
+  .oss-repo {
+    padding: 0.75rem 0.875rem 0.375rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    transition: border-color 0.2s ease;
+  }
+  .oss-repo:hover {
+    border-color: color-mix(in oklab, var(--osu-pink) 45%, var(--border));
+  }
+  .oss-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+  }
+  .oss-avatar {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.3rem;
+    box-shadow: 0 0 0 1px
+      color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  /* Flex, so the markup's line break between owner and name adds no space */
+  .oss-name {
+    display: inline-flex;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .oss-name span {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+  .oss-name:hover span {
+    text-decoration-color: var(--osu-pink);
+  }
+  .oss-owner {
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  .oss-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .oss-count {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .oss-desc {
+    display: -webkit-box;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+  }
+  .oss .news {
+    margin-top: 0.5rem;
+  }
+  .oss .news-more .news {
+    margin-top: 0;
+  }
+  /* Full dates are wider than the news months */
+  .oss .news li,
+  .oss .news-more summary {
+    grid-template-columns: 4.75rem 1.5rem 1fr;
+  }
+  .oss-kind {
+    display: inline-block;
+    min-width: 2.6em;
+    margin-right: 0.1rem;
+    padding-block: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-align: center;
+    vertical-align: 0.05em;
+  }
+  .oss-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+  .oss-review {
+    margin-left: 0.35rem;
+    font-size: 0.75rem;
+  }
+  .news li.review .rail::after {
+    border-style: dashed;
+    border-color: #b7791f;
+  }
+  .news.single .rail::before {
+    display: none;
+  }
+  /* Phones: the date goes above the title, so titles get the full width */
+  @media (max-width: 40rem) {
+    .oss .news li,
+    .oss .news-more summary {
+      grid-template-columns: 1rem minmax(0, 1fr);
+      column-gap: 0.5rem;
+    }
+    .oss .news li {
+      grid-template-areas: 'rail time' 'rail text';
+    }
+    .oss .news time {
+      grid-area: time;
+    }
+    .oss .news .rail {
+      grid-area: rail;
+    }
+    .oss .news p {
+      grid-area: text;
+      margin-top: 0.1rem;
+    }
+    .oss .news-more summary > span:first-child {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .profile-link,
     .tag,
     .news-link,
     .news-toggle,
-    .news-toggle :global(svg) {
+    .news-toggle :global(svg),
+    .oss-total,
+    .oss-repo,
+    .oss-name span {
       transition: none;
     }
   }
