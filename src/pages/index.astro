@@ -6,15 +6,12 @@ import Layout from '@/layouts/Layout.astro'
 import {
   getContributions,
   mergedPRsUrl,
-  monthsOfPRs,
   prSummary,
 } from '@/lib/open-source'
 import { Icon } from 'astro-icon/components'
 
 // News: a line is plain text, a link, or a link drawn as a tag
-type Part =
-  | string
-  | { text: string; href?: string; tag?: string; class?: string }
+type Part = string | { text: string; href: string; tag?: string }
 const news: { date: string; parts: Part[] }[] = [
   {
     date: '2026-11',
@@ -70,26 +67,8 @@ const news: { date: string; parts: Part[] }[] = [
 ]
 
 // Open source: refreshed from GitHub on every build, see lib/open-source.ts.
-// Each month's merged PRs per repo become one news line.
 const repos = await getContributions()
-for (const m of monthsOfPRs(repos)) {
-  news.push({
-    date: m.month,
-    parts: [
-      'Shipped ',
-      m.count === 1 ? 'a PR' : { text: `${m.count} PRs`, href: m.url },
-      ' to ',
-      { text: m.repo, class: 'news-repo' },
-      ': ',
-      ...m.headlines.flatMap((pr, i) => [
-        i ? ', ' : '',
-        { text: prSummary(pr.title), href: pr.url },
-      ]),
-      m.count > m.headlines.length ? ', …' : '',
-    ],
-  })
-}
-// Newest first; a month's own news goes before its PRs (the sort is stable)
+// Newest first
 news.sort((a, b) => b.date.localeCompare(a.date))
 // Lines shown before the "N earlier" fold
 const newsShown = 5
@@ -314,8 +293,6 @@ const pages = [
                       {item.parts.map((x) =>
                         typeof x === 'string' ? (
                           x
-                        ) : !x.href ? (
-                          <span class={x.class}>{x.text}</span>
                         ) : (
                           <a
                             href={x.href}
@@ -634,12 +611,6 @@ const pages = [
   .news-more[open] .when-closed,
   .news-more:not([open]) .when-open {
     display: none;
-  }
-
-  .news-repo {
-    font-weight: 500;
-    color: var(--foreground);
-    overflow-wrap: anywhere;
   }
 
   /* Open source: one row per repo, with any PR still in review under it */
