@@ -3,22 +3,22 @@
     "name": "nuphos/nuphos",
     "url": "https://github.com/nuphos/nuphos",
     "description": "Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.",
-    "stars": 899,
+    "stars": 927,
     "avatar": "https://avatars.githubusercontent.com/u/335778169?v=4",
     "prs": [
+      {
+        "number": 3968,
+        "title": "feat(desktop): copy chat images to the clipboard",
+        "url": "https://github.com/nuphos/nuphos/pull/3968",
+        "state": "merged",
+        "date": "2026-12-09T10:25:53Z"
+      },
       {
         "number": 4872,
         "title": "fix(desktop): show a picked effort level while it is saved",
         "url": "https://github.com/nuphos/nuphos/pull/4872",
         "state": "merged",
         "date": "2026-12-08T17:29:26Z"
-      },
-      {
-        "number": 3968,
-        "title": "feat(desktop): copy chat images to the clipboard",
-        "url": "https://github.com/nuphos/nuphos/pull/3968",
-        "state": "open",
-        "date": "2026-11-19T18:04:40Z"
       },
       {
         "number": 712,
