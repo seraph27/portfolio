@@ -30,9 +30,7 @@ const { class: className, width, identity } = Astro.props
     <slot name="head" />
   </Head>
   <body class="flex h-fit min-h-screen flex-col font-sans">
-    <a class="skip-link" href="#main-content" data-astro-reload
-      >Skip to content</a
-    >
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header
       class="bg-background/80 sticky top-0 z-50 divide-y backdrop-blur-md xl:divide-none"
     >
@@ -56,15 +54,19 @@ const { class: className, width, identity } = Astro.props
 </html>
 
 <script>
-  // Clear expanded article navigation before the native skip-link jump.
-  // Delegation also covers pages loaded through Astro's client router.
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return
-    if (!event.target.closest('.skip-link')) return
-    document
-      .querySelectorAll<HTMLDetailsElement>('body > header details[open]')
-      .forEach((menu) => {
-        menu.open = false
-      })
-  })
+  // Capture runs before ClientRouter's bubbling click handler computes its
+  // fragment position, preserving router history while clearing open menus.
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!(event.target instanceof Element)) return
+      if (!event.target.closest('.skip-link')) return
+      document
+        .querySelectorAll<HTMLDetailsElement>('body > header details[open]')
+        .forEach((menu) => {
+          menu.open = false
+        })
+    },
+    { capture: true },
+  )
 </script>
