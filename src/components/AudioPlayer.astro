@@ -12,12 +12,15 @@
     border-top: 1px solid #1a1a1a;
     padding: 0.5rem 1rem;
     transform: translateY(100%);
-    transition: transform 0.3s ease-in-out;
+    visibility: hidden;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 200ms;
     z-index: 100;
   }
 
   .audio-player.active {
     transform: translateY(0);
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .progress-container {
@@ -42,7 +45,6 @@
     height: 100%;
     background: #ff6b9d;
     border-radius: 3px;
-    transition: width 0.1s linear;
     position: relative;
   }
 
@@ -79,7 +81,6 @@
     appearance: none;
     background: #222;
     border-radius: 3px;
-    outline: none;
     cursor: pointer;
   }
 
@@ -123,6 +124,12 @@
     color: #666;
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .audio-player {
+      transition: none;
+    }
   }
 </style>
 
@@ -413,4 +420,3 @@
     audioPlayer.init()
   })
 </script>
-

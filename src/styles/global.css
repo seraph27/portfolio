@@ -170,11 +170,39 @@
     font-size: 100%;
   }
 
+  :where(a, button, summary, [role='button']) {
+    touch-action: manipulation;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--osu-pink);
+    outline-offset: 3px;
+  }
+
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
     @apply border-border outline-ring/50 tracking-tight;
+  }
+}
+
+/* Keyboard navigation should respond immediately, not trail the focus ring. */
+:where(a, button, summary):focus-visible,
+:where(a, button, summary):focus-visible::after,
+:where(a, button, summary):focus-visible * {
+  transition: none !important;
+}
+
+/* Keep color/opacity feedback, without animating position or size. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-property: color, background-color, border-color, opacity,
+      box-shadow, text-decoration-color !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }
