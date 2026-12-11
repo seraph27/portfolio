@@ -89,14 +89,45 @@ body > header {
   top: 1rem;
 }
 
-/* Preserve the exact portrait size and flow; only its drawn edge changes. */
+/* The original portrait stays exactly where it was. A painted landscape
+   surround extends into its unused margin, without becoming a new hero. */
+#main-content > section > aside > div {
+  --portrait-size: 5rem;
+  position: relative;
+  isolation: isolate;
+}
+
+#main-content > section > aside > div::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: calc(var(--portrait-size) * -0.2);
+  left: calc(var(--portrait-size) * -0.2);
+  width: calc(var(--portrait-size) * 1.4);
+  height: calc(var(--portrait-size) * 1.4);
+  background: url('/portrait-surround-small.webp') center / contain no-repeat;
+}
+
 #main-content > section > aside img[src='/static/avatar.jpg'] {
-  border-radius: 48% 4% 5% 4% / 3% 4% 3% 5%;
-  outline: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
-  outline-offset: 5px;
-  box-shadow:
-    0 0 0 4px var(--background),
-    0 2px 0 5px #5c66492b;
+  outline: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 48rem) {
+  #main-content > section > aside > div {
+    --portrait-size: 13rem;
+  }
+
+  #main-content > section > aside > div::before {
+    background-image: url('/portrait-surround.webp');
+    /* Leave the existing name beneath the portrait completely clear. */
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0 calc(100% - 30px),
+      transparent calc(100% - 20px)
+    );
+  }
 }
 
 #main-content .heading-bar {
@@ -171,19 +202,4 @@ body > header {
   outline: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
   outline-offset: 4px;
   box-shadow: 0 0 0 3px var(--background);
-}
-
-/* Botanical marginalia sits outside the original content area. */
-@media (min-width: 80rem) {
-  body:has(.about-copy)::after {
-    content: '';
-    position: absolute;
-    top: 7rem;
-    left: calc(50% + 30rem);
-    width: 5.5rem;
-    height: 13rem;
-    pointer-events: none;
-    opacity: 0.5;
-    background: url('/marginalia.svg') center / contain no-repeat;
-  }
 }
