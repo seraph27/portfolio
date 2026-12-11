@@ -93,6 +93,10 @@ body > header {
    surround extends into its unused margin, without becoming a new hero. */
 #main-content > section > aside > div {
   --portrait-size: 5rem;
+  --paint-top: -8px;
+  --paint-left: -12px;
+  --paint-width: calc(var(--portrait-size) + 16px);
+  --paint-height: calc(var(--portrait-size) + 16px);
   position: relative;
   isolation: isolate;
 }
@@ -100,23 +104,39 @@ body > header {
 #main-content > section > aside > div::before {
   content: '';
   position: absolute;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
-  top: calc(var(--portrait-size) * -0.2);
-  left: calc(var(--portrait-size) * -0.2);
-  width: calc(var(--portrait-size) * 1.4);
-  height: calc(var(--portrait-size) * 1.4);
-  background: url('/portrait-surround-small.webp') center / contain no-repeat;
+  top: var(--paint-top);
+  left: var(--paint-left);
+  width: var(--paint-width);
+  height: var(--paint-height);
+  background: url('/portrait-surround-small.webp') center / 100% 100% no-repeat;
 }
 
 #main-content > section > aside img[src='/static/avatar.jpg'] {
-  outline: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
-  outline-offset: 2px;
+  mask-image:
+    linear-gradient(
+      to right,
+      transparent,
+      #000 5px calc(100% - 5px),
+      transparent
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 5px calc(100% - 5px),
+      transparent
+    );
+  mask-composite: intersect;
 }
 
 @media (min-width: 48rem) {
   #main-content > section > aside > div {
     --portrait-size: 13rem;
+    --paint-top: -12px;
+    --paint-left: -18px;
+    --paint-width: calc(var(--portrait-size) + 36px);
+    --paint-height: calc(var(--portrait-size) + 20px);
   }
 
   #main-content > section > aside > div::before {
@@ -124,8 +144,8 @@ body > header {
     /* Leave the existing name beneath the portrait completely clear. */
     mask-image: linear-gradient(
       to bottom,
-      #000 0 calc(100% - 30px),
-      transparent calc(100% - 20px)
+      #000 0 calc(100% - 10px),
+      transparent 100%
     );
   }
 }
