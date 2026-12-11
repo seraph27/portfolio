@@ -88,12 +88,16 @@ const isActive = (href: string) => {
     border-radius: 9999px;
     background: var(--osu-pink);
     transform: translateX(-50%) scaleX(0);
-    transition: transform 0.18s ease;
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .nav-link:hover::after,
   .nav-link:focus-visible::after,
   .nav-link[aria-current='page']::after {
     transform: translateX(-50%) scaleX(1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover::after {
+      transform: translateX(-50%) scaleX(1);
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .nav-link::after {

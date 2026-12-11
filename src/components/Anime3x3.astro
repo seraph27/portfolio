@@ -77,10 +77,17 @@ const tiles = [
     background: transparent;
     transition: background-color 0.15s ease;
   }
-  /* Dim the other eight tiles while one is hovered or focused */
-  .a3-grid:has(.a3-cell:hover) .a3-cell:not(:hover),
+  /* Keyboard feedback is immediate; touch must not retain a hover overlay. */
   .a3-grid:has(.a3-cell:focus-visible) .a3-cell:not(:focus-visible) {
     background: color-mix(in oklab, var(--background) 55%, transparent);
+  }
+  .a3-grid:has(.a3-cell:focus-visible) .a3-cell {
+    transition: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .a3-grid:has(.a3-cell:hover) .a3-cell:not(:hover) {
+      background: color-mix(in oklab, var(--background) 55%, transparent);
+    }
   }
   .a3-cell:focus-visible {
     outline: 2px solid var(--osu-pink);
