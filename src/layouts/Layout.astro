@@ -30,7 +30,9 @@ const { class: className, width, identity } = Astro.props
     <slot name="head" />
   </Head>
   <body class="flex h-fit min-h-screen flex-col font-sans">
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content" data-astro-reload
+      >Skip to content</a
+    >
     <header
       class="bg-background/80 sticky top-0 z-50 divide-y backdrop-blur-md xl:divide-none"
     >
