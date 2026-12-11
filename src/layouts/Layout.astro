@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css'
+import '@/styles/notebook.css'
 import '@/styles/typography.css'
 
 import AudioPlayer from '@/components/AudioPlayer.astro'
@@ -29,6 +30,7 @@ const { class: className, width, identity } = Astro.props
     <slot name="head" />
   </Head>
   <body class="flex h-fit min-h-screen flex-col font-sans">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <header
       class="bg-background/80 sticky top-0 z-50 divide-y backdrop-blur-md xl:divide-none"
     >
@@ -37,6 +39,7 @@ const { class: className, width, identity } = Astro.props
       <slot name="table-of-contents" />
     </header>
     <main
+      id="main-content"
       class={cn(
         'w-full mx-auto flex grow flex-col gap-y-6 px-4 pb-8',
         className,
