@@ -3,7 +3,11 @@ import Anime3x3 from '@/components/Anime3x3.astro'
 import PageHead from '@/components/PageHead.astro'
 import WhiteBoxLogo from '@/components/WhiteBoxLogo.astro'
 import Layout from '@/layouts/Layout.astro'
-import { getContributions, mergedPRsUrl, prSummary } from '@/lib/open-source'
+import {
+  getContributions,
+  mergedPRsUrl,
+  prSummary,
+} from '@/lib/open-source'
 import { Icon } from 'astro-icon/components'
 
 // News: a line is plain text, a link, or a link drawn as a tag
@@ -112,113 +116,81 @@ const pages = [
 ]
 ---
 
-<Layout width="max-w-6xl" class="notebook-home">
-  <PageHead
-    slot="head"
-    title="Rex Chao"
-    description="Founding engineer, builder of WhiteBox, and a curious human. A small corner of the internet for things I build and learn."
-  />
+<Layout width="max-w-4xl" identity={false}>
+  <PageHead slot="head" title="About" />
 
-  <section class="notebook-hero" aria-labelledby="intro-heading">
-    <div class="hero-copy">
-      <p class="eyebrow">
-        <span class="little-star" aria-hidden="true">✳</span> A small corner of the
-        internet
-      </p>
-      <h1 id="intro-heading">
-        Hi, I’m Rex.<br />Engineer. Builder.<br /><em>Always curious.</em>
-      </h1>
-      <p class="hero-description">
-        Building useful things, finding elegant solutions,<br
-          class="desktop-break"
-        /> and taking the scenic route along the way.
-      </p>
-      <p class="hero-location">
-        <Icon name="lucide:map-pin" /> Somewhere between San Francisco & Taiwan
-      </p>
-      <div class="hero-actions">
-        <a class="ink-button" href="/projects"
-          >Explore my work <Icon name="lucide:arrow-up-right" /></a
-        >
-        <a class="quiet-link" href="mailto:rexchao.careers@gmail.com"
-          >Say hello <span aria-hidden="true">↗</span></a
-        >
-      </div>
-    </div>
-    <figure class="hero-art">
-      <div class="art-frame">
-        <img
-          src="/coastal-notebook.webp"
-          width="1536"
-          height="1024"
-          alt="A hand-painted coastal hillside: a quiet moment with a laptop beneath the trees, looking out toward the sea."
-          fetchpriority="high"
-        />
-      </div>
-      <figcaption>
-        <svg viewBox="0 0 60 40" fill="none" aria-hidden="true"
-          ><path d="M54 34C34 37 15 24 13 6m-6 9 6-10 9 7"></path></svg
-        >
-        a little space to think & make
-      </figcaption>
-      <span class="art-edition" aria-hidden="true">FIELD NOTES — 001</span>
-    </figure>
-  </section>
-
-  <nav class="notebook-pages" aria-label="Explore the notebook">
-    <a href="/work" class="notebook-page">
-      <span class="page-number">01 / THE DAY JOB</span>
-      <span class="page-title"
-        ><Icon name="lucide:briefcase-business" /> Work <span aria-hidden="true"
-          >↗</span
-        ></span
-      >
-      <span class="page-caption">Teams, challenges, and things shipped.</span>
-    </a>
-    <a href="/projects" class="notebook-page">
-      <span class="page-number">02 / BUILT WITH CURIOSITY</span>
-      <span class="page-title"
-        ><Icon name="lucide:sprout" /> Projects <span aria-hidden="true">↗</span
-        ></span
-      >
-      <span class="page-caption">Ideas that made it out of the notebook.</span>
-    </a>
-    <a href="/blog" class="notebook-page">
-      <span class="page-number">03 / THINKING OUT LOUD</span>
-      <span class="page-title"
-        ><Icon name="lucide:notebook-pen" /> Writing <span aria-hidden="true"
-          >↗</span
-        ></span
-      >
-      <span class="page-caption">Notes on what I’m learning along the way.</span
-      >
-    </a>
-  </nav>
-
-  <section class="notebook-content" aria-label="About and field notes">
-    <div class="about-section">
-      <div class="section-label">
-        <span>THE PERSON BEHIND THE KEYBOARD</span><span aria-hidden="true"
-          >✳</span
-        >
-      </div>
-      <div class="about-heading">
+  <section
+    class="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-6 md:flex-row md:gap-12"
+  >
+    <aside class="md:w-52 md:shrink-0">
+      <div class="flex items-center gap-4 md:flex-col md:items-start">
         <img
           src="/static/avatar.jpg"
-          alt="Rex Chao’s avatar"
-          width="56"
-          height="56"
-          loading="lazy"
+          alt="seraph"
+          width="208"
+          height="208"
+          class="aspect-square w-20 shrink-0 rounded-2xl object-cover md:w-full"
         />
-        <div><h2>A bit about me</h2><p>Rex Chao <span>· seraph</span></p></div>
+        <div class="min-w-0">
+          <h1 class="font-display text-2xl leading-tight font-semibold">
+            Rex Chao
+          </h1>
+          <p class="font-display text-muted-foreground text-sm">seraph</p>
+          <p class="text-muted-foreground mt-1.5 text-[13px] leading-snug">
+            Founding Engineer @ LunaBill (YC F25)
+          </p>
+        </div>
       </div>
+
+      <ul
+        class="mt-4 -ml-2 flex items-center md:-ml-[5px]"
+        role="list"
+      >
+        {
+          links.map(({ href, label, icon }) => (
+            <li>
+              <a
+                href={href}
+                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                title={label}
+                aria-label={label}
+                class="profile-link"
+              >
+                <Icon name={icon} class="size-[18px]" />
+              </a>
+            </li>
+          ))
+        }
+        <li class="bg-border mx-1 h-4 w-px" aria-hidden="true"></li>
+        {
+          pages.map(({ href, label, icon }) => (
+            <li>
+              <a href={href} title={label} aria-label={label} class="profile-link">
+                <Icon name={icon} class="size-[18px]" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="text-muted-foreground mt-2 flex items-center gap-1.5 text-xs">
+        <Icon name="lucide:map-pin" class="size-3.5" />
+        <span>sf / tw</span>
+      </p>
+
+      <Anime3x3 class="mt-6 hidden md:block" />
+    </aside>
+
+    <div class="min-w-0 flex-1">
+      <h2 class="font-display text-xl font-semibold">About Me</h2>
+      <div class="heading-bar"></div>
 
       <div class="about-copy">
         <p>
           I'm currently a Founding Engineer at <span class="tag tag-teal"
             >LunaBill</span
-          >
-          <span class="whitespace-nowrap"
+          > <span class="whitespace-nowrap"
             >(<a
               href="https://www.ycombinator.com/"
               target="_blank"
@@ -227,11 +199,11 @@ const pages = [
                 ><Icon name="simple-icons:ycombinator" /> Y Combinator F25</span
               ></a
             >),</span
-          > building the full AR revenue cycle engine: claim ingestion, eligibility
-          checks, portal automation, outbound voice agents and appeals, with smart
-          call routing and fine tuned classifiers. Previously, I was an MLE Intern
-          at Foxconn, where I worked on latency optimization for multilingual voice
-          agents.
+          > building the full AR revenue cycle engine: claim ingestion,
+          eligibility checks, portal automation, outbound voice agents and
+          appeals, with smart call routing and fine tuned classifiers.
+          Previously, I was an MLE Intern at Foxconn, where I worked on latency
+          optimization for multilingual voice agents.
         </p>
 
         <p>
@@ -258,13 +230,11 @@ const pages = [
                 ><Icon name="simple-icons:instagram" /> @level5esper</span
               ></a
             ></span
-          > on Instagram) by night. I'm also going deep on low-level systems and ML
-          inference (TPUs,
+          > on Instagram) by night. I'm also going deep on low-level systems and ML inference (TPUs,
           <a
             href="https://github.com/sgl-project/sglang"
             target="_blank"
-            rel="noopener noreferrer"
-            ><span class="tag tag-green">SGLang</span></a
+            rel="noopener noreferrer"><span class="tag tag-green">SGLang</span></a
           >), with <span class="tag tag-green"
             ><Icon name="simple-icons:neovim" /> Neovim + tmux</span
           > as my preferred editor.
@@ -287,57 +257,17 @@ const pages = [
             ></a
           > and go <span class="tag tag-orange"
             ><Icon name="lucide:mountain" /> bouldering</span
-          > (V4). I listen to all sorts of music such as jpop, kpop, rock, metal and
-          classical, and I like exploring good cafes and hidden gems.
+          > (V4). I listen to all sorts of music such as jpop, kpop,
+          rock, metal and classical, and I like exploring good cafes and hidden gems.
         </p>
       </div>
 
-      <div class="profile-links" aria-label="Find me elsewhere">
-        {
-          links.map(({ href, label, icon }) => (
-            <a
-              href={href}
-              target={href.startsWith('mailto:') ? undefined : '_blank'}
-              rel="noopener noreferrer"
-              class="profile-link"
-              aria-label={label}
-              title={label}
-            >
-              <Icon name={icon} class="size-[18px]" />
-            </a>
-          ))
-        }
-        <span class="link-divider" aria-hidden="true"></span>
-        {
-          pages.map(({ href, label, icon }) => (
-            <a
-              href={href}
-              title={label}
-              aria-label={label}
-              class="profile-link"
-            >
-              <Icon name={icon} class="size-[18px]" />
-            </a>
-          ))
-        }
-      </div>
-      <div class="personal-note">
-        <Icon name="lucide:coffee" /><p>
-          Also found at a piano, a climbing wall,<br />or a café with a good
-          view.
-        </p>
-      </div>
-    </div>
-    <aside class="field-notes">
-      <div class="section-label">
-        <span>IN THE MARGINS</span><span aria-hidden="true">↙</span>
-      </div>
-      <section aria-labelledby="news-heading">
+      <section class="mt-10" aria-labelledby="news-heading">
         <h2
           id="news-heading"
           class="font-display mb-3 flex scroll-mt-20 items-center gap-1.5 text-base font-semibold"
         >
-          <Icon name="lucide:pin" class="size-4" /> Lately
+          <span aria-hidden="true">📌</span> News
         </h2>
 
         {
@@ -405,7 +335,7 @@ const pages = [
               id="oss-heading"
               class="font-display mb-2 flex scroll-mt-20 items-center gap-1.5 text-base font-semibold"
             >
-              <Icon name="lucide:sprout" class="size-4" /> Open source
+              <span aria-hidden="true">🌱</span> Open source
             </h2>
             <ul role="list">
               {repos.map((repo) => {
@@ -468,21 +398,21 @@ const pages = [
         )
       }
 
-      <div class="anime-note">
-        <p class="handwritten">and a few all-time favorites…</p><Anime3x3
-          class="mt-3"
-        />
-      </div>
-    </aside>
+      <Anime3x3 class="mt-10 max-w-64 md:hidden" />
+    </div>
   </section>
-  <div class="closing-note">
-    <span aria-hidden="true">✳</span><p>
-      Still learning. Still building. Thanks for stopping by.
-    </p>
-  </div>
 </Layout>
 
 <style>
+  .heading-bar {
+    height: 3px;
+    width: 2.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, var(--osu-pink), #8b5cf6);
+  }
+
   .profile-link {
     display: flex;
     align-items: center;

@@ -2,6 +2,8 @@
 import Link from '@/components/Link.astro'
 import { NAV_LINKS } from '@/consts'
 import { cn } from '@/lib/utils'
+import { Image } from 'astro:assets'
+import icon from '../../public/icon.jpg'
 
 interface Props {
   width?: string
@@ -21,7 +23,7 @@ const isActive = (href: string) => {
 
 <div
   class={cn(
-    'site-navigation mx-auto flex min-h-20 items-center gap-4 px-4',
+    'mx-auto flex h-14 items-center gap-4 px-4',
     identity ? 'justify-between' : 'justify-end',
     width,
   )}
@@ -33,19 +35,26 @@ const isActive = (href: string) => {
         class="group flex shrink-0 items-center gap-2.5"
         aria-label="seraph, home"
       >
-        <svg
-          class="brand-sprout"
-          viewBox="0 0 32 36"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M15 33c2-11 0-19 2-30M16 22C5 23 2 16 3 12c8-2 14 3 13 10Zm1-9C17 5 25 1 29 3c1 7-4 13-12 10Z" />
-        </svg>
-        <span class="brand-name">seraph</span>
+        <Image
+          src={icon}
+          alt=""
+          class="size-8 rounded-full object-cover"
+          width={128}
+          height={128}
+          quality={90}
+        />
+        <span class="font-display text-foreground/80 group-hover:text-foreground text-[15px] font-semibold transition-colors max-[379px]:hidden">
+          seraph
+        </span>
       </Link>
     )
   }
-  <nav class="font-display flex items-center gap-1 text-sm" aria-label="Main">
+  {/* The right margin pins the nav to the 3xl column edge on every page, so it
+      stays under the cursor when the header widens to match a wider page. */}
+  <nav
+    class="font-display mr-[max(-0.625rem,calc(50%-23.625rem))] flex items-center gap-1 text-sm"
+    aria-label="Main"
+  >
     {
       NAV_LINKS.map((item) => {
         const active = isActive(item.href)
@@ -74,10 +83,10 @@ const isActive = (href: string) => {
     position: absolute;
     left: 50%;
     bottom: 2px;
-    width: 24px;
-    height: 4px;
-    border-radius: 45% 40% 55% 35%;
-    background: var(--notebook-green);
+    width: 18px;
+    height: 3px;
+    border-radius: 9999px;
+    background: var(--osu-pink);
     transform: translateX(-50%) scaleX(0);
     transition: transform 0.18s ease;
   }
