@@ -42,6 +42,13 @@ body {
 html {
   scroll-padding-top: 6rem;
 }
+/* The skip target also clears both collapsed mobile article navigation rows. */
+#main-content {
+  scroll-margin-top: 6rem;
+}
+#main-content:focus {
+  outline: none;
+}
 .skip-link {
   position: fixed;
   top: -5rem;
