@@ -52,3 +52,17 @@ const { class: className, width, identity } = Astro.props
     <AudioPlayer />
   </body>
 </html>
+
+<script>
+  // Clear expanded article navigation before the native skip-link jump.
+  // Delegation also covers pages loaded through Astro's client router.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    if (!event.target.closest('.skip-link')) return
+    document
+      .querySelectorAll<HTMLDetailsElement>('body > header details[open]')
+      .forEach((menu) => {
+        menu.open = false
+      })
+  })
+</script>
