@@ -10,16 +10,30 @@ difficulties:
 image: studio.png
 ---
 
-import Callout from '@/components/Callout.astro'
-
 I grew an Instagram account to **15.1k followers** by larping as anime girls explaining data structures, competitive programming, and breaking AI news. I did not cut a single timeline in Premiere or CapCut by hand.
 
 By day I'm a Founding Engineer at LunaBill (YC F25). By night I run [WhiteBox](https://whitebox.ac) and [@level5esper](https://instagram.com/level5esper). There is no realistic way to ship production healthcare infrastructure all day and still manually keyframe 60fps vertical reels, source screenshots, sync karaoke captions, and test three hook variants on Instagram Trials every night. So I larped as a full short-form media studio instead: I turned video production into a codebase (`clipfarm` → `clipfarm-x`), wrapped it in a desktop studio app, and wired [Devin](https://devin.ai) into cloud rendering and publishing so cuts can be reworked and shipped without touching my laptop.
 
-{/* VIDEO_EMBED_SLOT: replace this callout with the finished cinematic video embed once the video cut is linked */}
-<Callout variant="note" title="Cinematic studio demo">
-  Video cut in production — embed link goes here once the final render is approved.
-</Callout>
+<figure class="my-6">
+  <video
+    src="/blog/clipfarm-studio/clipfarm-studio.mp4"
+    poster="/blog/clipfarm-studio/clipfarm-studio.webp"
+    controls
+    playsinline
+    preload="metadata"
+    class="w-full rounded-lg border border-border"
+  >
+    <track
+      kind="captions"
+      src="/blog/clipfarm-studio/clipfarm-studio.en.vtt"
+      srclang="en"
+      label="English"
+    />
+  </video>
+  <figcaption class="mt-2 text-center text-xs text-muted-foreground">
+    Clipfarm Studio case study — script-to-render workflow, Devin cloud production, and @level5esper at 15.1k followers.
+  </figcaption>
+</figure>
 
 ## From Minecraft parkour to custom Remotion scenes
 
