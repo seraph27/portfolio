@@ -3,9 +3,93 @@
     "name": "nuphos/nuphos",
     "url": "https://github.com/nuphos/nuphos",
     "description": "Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.",
-    "stars": 927,
+    "stars": 993,
     "avatar": "https://avatars.githubusercontent.com/u/335778169?v=4",
     "prs": [
+      {
+        "number": 6651,
+        "title": "feat(desktop): keep every image viewer control in one bottom bar",
+        "url": "https://github.com/nuphos/nuphos/pull/6651",
+        "state": "merged",
+        "date": "2026-12-12T01:53:44Z"
+      },
+      {
+        "number": 6660,
+        "title": "feat(android): offer the agent's commands when / starts a word in the composer",
+        "url": "https://github.com/nuphos/nuphos/pull/6660",
+        "state": "merged",
+        "date": "2026-12-11T20:33:43Z"
+      },
+      {
+        "number": 6658,
+        "title": "feat(android): group one sender's posts and sit their bubbles closer",
+        "url": "https://github.com/nuphos/nuphos/pull/6658",
+        "state": "merged",
+        "date": "2026-12-11T20:33:43Z"
+      },
+      {
+        "number": 6653,
+        "title": "feat(android): show the working line's run time and open its Task",
+        "url": "https://github.com/nuphos/nuphos/pull/6653",
+        "state": "merged",
+        "date": "2026-12-11T20:33:43Z"
+      },
+      {
+        "number": 6642,
+        "title": "feat(android): open a Bot's inbox from its chat header",
+        "url": "https://github.com/nuphos/nuphos/pull/6642",
+        "state": "merged",
+        "date": "2026-12-11T20:32:53Z"
+      },
+      {
+        "number": 6659,
+        "title": "feat(android): name the question a waiting Task asks in its row",
+        "url": "https://github.com/nuphos/nuphos/pull/6659",
+        "state": "merged",
+        "date": "2026-12-11T20:20:27Z"
+      },
+      {
+        "number": 6655,
+        "title": "feat(android): keep every image viewer control in one bottom bar",
+        "url": "https://github.com/nuphos/nuphos/pull/6655",
+        "state": "merged",
+        "date": "2026-12-11T20:20:27Z"
+      },
+      {
+        "number": 6650,
+        "title": "feat(android): one rail and one compact row style for the work trace",
+        "url": "https://github.com/nuphos/nuphos/pull/6650",
+        "state": "merged",
+        "date": "2026-12-11T20:19:51Z"
+      },
+      {
+        "number": 6645,
+        "title": "feat(android): one-line rows for messages from other agents",
+        "url": "https://github.com/nuphos/nuphos/pull/6645",
+        "state": "merged",
+        "date": "2026-12-11T20:19:51Z"
+      },
+      {
+        "number": 6670,
+        "title": "feat(android): count the posts that arrive below the jump-to-latest button",
+        "url": "https://github.com/nuphos/nuphos/pull/6670",
+        "state": "open",
+        "date": "2026-12-11T14:07:59Z"
+      },
+      {
+        "number": 6654,
+        "title": "feat(android): open and close conversation folds and menus with motion",
+        "url": "https://github.com/nuphos/nuphos/pull/6654",
+        "state": "open",
+        "date": "2026-12-11T11:50:51Z"
+      },
+      {
+        "number": 6652,
+        "title": "feat(android): show conversation links in chat posts with their state",
+        "url": "https://github.com/nuphos/nuphos/pull/6652",
+        "state": "open",
+        "date": "2026-12-11T11:40:02Z"
+      },
       {
         "number": 3968,
         "title": "feat(desktop): copy chat images to the clipboard",
