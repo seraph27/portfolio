@@ -39,10 +39,14 @@ export const tiers: Tier[] = [
         mark: logo('claude-code'),
       },
       {
-        // Zero-width space: lets the name wrap on two lines
-        name: 'OpenSuper\u200bWhisper',
-        href: 'https://github.com/Starmel/OpenSuperWhisper',
-        mark: logo('opensuperwhisper'),
+        name: 'Antigravity',
+        href: 'https://antigravity.google/',
+        mark: logo('antigravity'),
+      },
+      {
+        name: 'FluidVoice',
+        href: 'https://fluidvoice.com/',
+        mark: logo('fluidvoice'),
       },
     ],
   },
@@ -71,29 +75,43 @@ export const tiers: Tier[] = [
         href: 'https://linear.app/',
         mark: { icon: 'simple-icons:linear', fg: '#fff', bg: '#5e6ad2' },
       },
-    ],
-  },
-  {
-    rank: 'B',
-    label: 'Still trying',
-    color: '#ca8a04',
-    tools: [
-      { name: 'Nuphos', href: 'https://nuphos.ai/', mark: logo('nuphos') },
       {
-        name: 'Greptile',
-        href: 'https://greptile.com/',
-        mark: logo('greptile'),
+        name: 'Nuphos',
+        href: 'https://nuphos.ai/',
+        mark: logo('nuphos'),
+      },
+      {
+        name: 'Codex',
+        href: 'https://openai.com/codex/',
+        mark: { icon: 'simple-icons:openai', fg: '#fff', bg: '#0d0d0d' },
+      },
+      {
+        name: 'Rex',
+        href: 'https://www.superlogical.com/rex',
+        mark: logo('rex'),
       },
       {
         name: 'X',
         href: 'https://x.com/',
         mark: { icon: 'simple-icons:x', fg: '#fff', bg: '#000' },
       },
+    ],
+  },
+  {
+    rank: 'B',
+    label: 'Used, not as often',
+    color: '#ca8a04',
+    tools: [
+      {
+        name: 'Greptile',
+        href: 'https://greptile.com/',
+        mark: logo('greptile'),
+      },
       { name: 'Grok Bot', href: 'https://x.ai/bot', mark: logo('grok-bot') },
       {
-        name: 'Rex',
-        href: 'https://www.superlogical.com/rex',
-        mark: logo('rex'),
+        name: 'Devin',
+        href: 'https://devin.ai/',
+        mark: logo('devin'),
       },
     ],
   },
@@ -101,14 +119,7 @@ export const tiers: Tier[] = [
     rank: 'C',
     label: 'C for cooked',
     color: '#16a34a',
-    tools: [
-      {
-        name: 'Codex',
-        href: 'https://openai.com/codex/',
-        mark: { icon: 'simple-icons:openai', fg: '#fff', bg: '#0d0d0d' },
-        slipping: true,
-      },
-    ],
+    tools: [],
   },
   { rank: 'F', label: 'SHIT', color: '#737373', tools: [] },
 ]
@@ -118,13 +129,7 @@ export const wantToTry: Tier = {
   rank: '?',
   label: 'Need to try',
   color: '#7c3aed',
-  tools: [
-    {
-      name: 'Antigravity',
-      href: 'https://antigravity.google/',
-      mark: logo('antigravity'),
-    },
-  ],
+  tools: [],
 }
 
 export const dropped: Tier = {
@@ -135,6 +140,12 @@ export const dropped: Tier = {
     { name: 'Zeron', href: 'https://zeron.sh/', mark: logo('zeron') },
     { name: 'Capy', href: 'https://capy.ai/', mark: logo('capy') },
     { name: 'Zen', href: 'https://zen-browser.app/', mark: logo('zen') },
+    {
+      // Zero-width space: lets the name wrap on two lines
+      name: 'OpenSuper\u200bWhisper',
+      href: 'https://github.com/Starmel/OpenSuperWhisper',
+      mark: logo('opensuperwhisper'),
+    },
   ],
   note: "dropped ≠ bad, just doesn't fit my workflow rn",
 }
