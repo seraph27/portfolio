@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="360pt" height="482.4pt" viewBox="0 0 360 482.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Tokens</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Tokens</dc:title>
+    <dc:date>2026-10-28T13:27:44.960941</dc:date>
+    <dc:description>Codex: Aug 15–18. Claude: Aug 15, 17, 19, 24–26.
+Other dates and some sessions are missing.
+Oct 28 API prices: $2,099.84 for known models,
+plus $21.55 assuming Sol rates for unknown Codex use.
+This estimate is not subscription spending.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 482.4 
+L 360 482.4 
+L 360 0 
+L 0 0 
+z
+" style="fill: #f6f3fa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 57.6 299.088 
+L 342 299.088 
+L 342 173.664 
+L 57.6 173.664 
+z
+" style="fill: #f6f3fa"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 57.6 299.088 
+L 57.6 173.664 
+" clip-path="url(#p019b59a9c3)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="57.6" y="315.445422" transform="rotate(-0 57.6 315.445422)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 123.739535 299.088 
+L 123.739535 173.664 
+" clip-path="url(#p019b59a9c3)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="123.739535" y="315.445422" transform="rotate(-0 123.739535 315.445422)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 189.87907 299.088 
+L 189.87907 173.664 
+" clip-path="url(#p019b59a9c3)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="189.87907" y="315.445422" transform="rotate(-0 189.87907 315.445422)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 256.018605 299.088 
+L 256.018605 173.664 
+" clip-path="url(#p019b59a9c3)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="256.018605" y="315.445422" transform="rotate(-0 256.018605 315.445422)">1.5</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 322.15814 299.088 
+L 322.15814 173.664 
+" clip-path="url(#p019b59a9c3)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="322.15814" y="315.445422" transform="rotate(-0 322.15814 315.445422)">2.0</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="199.8" y="336.446281" transform="rotate(-0 199.8 336.446281)">Recorded tokens (billions)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #74637f" x="49.6" y="213.289054" transform="rotate(-0 49.6 213.289054)">Codex</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #74637f" x="49.6" y="267.821228" transform="rotate(-0 49.6 267.821228)">Claude</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 57.6 299.088 
+L 342 299.088 
+" style="fill: none; stroke: #ded5e8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 57.6 220.016348 
+L 303.773641 220.016348 
+L 303.773641 198.203478 
+L 57.6 198.203478 
+z
+" clip-path="url(#p019b59a9c3)" style="fill: #8e69bc"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 57.6 274.548522 
+L 257.102322 274.548522 
+L 257.102322 252.735652 
+L 57.6 252.735652 
+z
+" clip-path="url(#p019b59a9c3)" style="fill: #8e69bc"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 303.773641 220.016348 
+L 308.554763 220.016348 
+L 308.554763 198.203478 
+L 303.773641 198.203478 
+z
+" clip-path="url(#p019b59a9c3)" style="fill: #388b80"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 257.102322 274.548522 
+L 259.661125 274.548522 
+L 259.661125 252.735652 
+L 257.102322 252.735652 
+z
+" clip-path="url(#p019b59a9c3)" style="fill: #388b80"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 308.554763 220.016348 
+L 309.151955 220.016348 
+L 309.151955 198.203478 
+L 308.554763 198.203478 
+z
+" clip-path="url(#p019b59a9c3)" style="fill: #c979a5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 259.661125 274.548522 
+L 260.242455 274.548522 
+L 260.242455 252.735652 
+L 259.661125 252.735652 
+z
+" clip-path="url(#p019b59a9c3)" style="fill: #c979a5"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="312.458931" y="211.707569" transform="rotate(-0 312.458931 211.707569)">1.90B</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="263.549432" y="266.239743" transform="rotate(-0 263.549432 266.239743)">1.53B</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_10">
+     <path d="M 57.168 361.687714 
+L 66.168 361.687714 
+L 66.168 355.387714 
+L 57.168 355.387714 
+z
+" style="fill: #8e69bc"/>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="73.368" y="361.687714" transform="rotate(-0 73.368 361.687714)">Cache reads</text>
+    </g>
+    <g id="patch_11">
+     <path d="M 139.975031 361.687714 
+L 148.975031 361.687714 
+L 148.975031 355.387714 
+L 139.975031 355.387714 
+z
+" style="fill: #388b80"/>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="156.175031" y="361.687714" transform="rotate(-0 156.175031 361.687714)">Other input</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 218.539406 361.687714 
+L 227.539406 361.687714 
+L 227.539406 355.387714 
+L 218.539406 355.387714 
+z
+" style="fill: #c979a5"/>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="234.739406" y="361.687714" transform="rotate(-0 234.739406 361.687714)">Output</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="19.8" y="34.625344" transform="rotate(-0 19.8 34.625344)">3.43 billion recorded tokens</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 62.212312)">Surviving logs cover part of the contest.</text>
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 79.262313)">Most counted usage was cached context.</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="19.8" y="101.304" transform="rotate(-0 19.8 101.304)">8.91M output tokens</text>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="19.8" y="123.012" transform="rotate(-0 19.8 123.012)">≈ $2,121 API equivalent</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 401.507438)">Codex: Aug 15–18. Claude: Aug 15, 17, 19, 24–26.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 415.457438)">Other dates and some sessions are missing.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 429.407438)">Oct 28 API prices: $2,099.84 for known models,</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 443.357438)">plus $21.55 assuming Sol rates for unknown Codex use.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 457.307438)">This estimate is not subscription spending.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p019b59a9c3">
+   <rect x="57.6" y="173.664" width="284.4" height="125.424"/>
+  </clipPath>
+ </defs>
+</svg>

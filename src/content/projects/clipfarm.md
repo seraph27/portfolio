@@ -1,6 +1,6 @@
 ---
 name: 'ClipFarm'
-description: 'Autonomous UGC production & content. It makes the reels for @level5esper, 15.1k followers on Instagram.'
+description: 'Autonomous UGC production & content. It makes short-form videos for @level5esper across Instagram (15.1k), YouTube, and TikTok.'
 tags: ['TypeScript', 'React', 'Remotion', 'AI']
 image: '../../../public/static/work/clipfarm.png'
 imageFocus: '62% 15%'
