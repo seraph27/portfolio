@@ -66,16 +66,6 @@ export const tiers: Tier[] = [
         mark: logo('pstack'),
       },
       {
-        name: 'Granola',
-        href: 'https://www.granola.ai/',
-        mark: logo('granola'),
-      },
-      {
-        name: 'Linear',
-        href: 'https://linear.app/',
-        mark: { icon: 'simple-icons:linear', fg: '#fff', bg: '#5e6ad2' },
-      },
-      {
         name: 'Nuphos',
         href: 'https://nuphos.ai/',
         mark: logo('nuphos'),
@@ -102,6 +92,16 @@ export const tiers: Tier[] = [
     label: 'Used, not as often',
     color: '#ca8a04',
     tools: [
+      {
+        name: 'Granola',
+        href: 'https://www.granola.ai/',
+        mark: logo('granola'),
+      },
+      {
+        name: 'Linear',
+        href: 'https://linear.app/',
+        mark: { icon: 'simple-icons:linear', fg: '#fff', bg: '#5e6ad2' },
+      },
       {
         name: 'Greptile',
         href: 'https://greptile.com/',
