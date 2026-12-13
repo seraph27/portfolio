@@ -10,7 +10,7 @@
  * - Target: ~200KB or less while maintaining visual quality
  */
 
-import { readdir, stat, mkdir } from 'fs/promises'
+import { readdir, stat } from 'fs/promises'
 import { join, extname, basename, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
