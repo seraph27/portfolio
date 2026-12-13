@@ -40,6 +40,18 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: 'GitHub',
   },
   {
+    href: 'https://instagram.com/level5esper',
+    label: 'Instagram',
+  },
+  {
+    href: 'https://youtube.com/@level5esper',
+    label: 'YouTube',
+  },
+  {
+    href: 'https://www.tiktok.com/@level5esper_',
+    label: 'TikTok',
+  },
+  {
     href: 'mailto:rexchao.careers@gmail.com',
     label: 'Email',
   },
@@ -48,6 +60,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const ICON_MAP: IconMap = {
   Website: 'lucide:globe',
   GitHub: 'simple-icons:github',
+  Instagram: 'simple-icons:instagram',
+  YouTube: 'simple-icons:youtube',
+  TikTok: 'simple-icons:tiktok',
   Twitter: 'lucide:twitter',
   Email: 'lucide:mail',
 }
