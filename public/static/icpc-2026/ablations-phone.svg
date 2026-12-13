@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="360pt" height="367.2pt" viewBox="0 0 360 367.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Ablations</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Ablations</dc:title>
+    <dc:date>2026-10-28T13:27:44.870459</dc:date>
+    <dc:description>Compared with the public-board control on one bank.
+PXQ + FD0 limits costly uploads and fixes feasibility.
+All gains are measured on this local bank.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 367.2 
+L 360 367.2 
+L 360 0 
+L 0 0 
+z
+" style="fill: #f6f3fa"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.8 249.696 
+L 338.4 249.696 
+L 338.4 117.504 
+L 28.8 117.504 
+z
+" style="fill: #f6f3fa"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 28.8 249.696 
+L 28.8 117.504 
+" clip-path="url(#p4e728a7bd4)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="28.8" y="266.053422" transform="rotate(-0 28.8 266.053422)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 132 249.696 
+L 132 117.504 
+" clip-path="url(#p4e728a7bd4)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="132" y="266.053422" transform="rotate(-0 132 266.053422)">10</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 235.2 249.696 
+L 235.2 117.504 
+" clip-path="url(#p4e728a7bd4)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="235.2" y="266.053422" transform="rotate(-0 235.2 266.053422)">20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 338.4 249.696 
+L 338.4 117.504 
+" clip-path="url(#p4e728a7bd4)" style="fill: none; stroke: #ded5e8; stroke-width: 0.65; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="338.4" y="266.053422" transform="rotate(-0 338.4 266.053422)">30</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #74637f" x="183.6" y="289.054281" transform="rotate(-0 183.6 289.054281)">Mean score increase per instance</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 28.8 249.696 
+L 338.4 249.696 
+" style="fill: none; stroke: #ded5e8; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 28.8 157.9392 
+L 285.6132 157.9392 
+L 285.6132 139.2768 
+L 28.8 139.2768 
+z
+" clip-path="url(#p4e728a7bd4)" style="fill: #8e69bc"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 28.8 196.8192 
+L 114.23928 196.8192 
+L 114.23928 178.1568 
+L 28.8 178.1568 
+z
+" clip-path="url(#p4e728a7bd4)" style="fill: #388b80"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 28.8 235.6992 
+L 72.2988 235.6992 
+L 72.2988 217.0368 
+L 28.8 217.0368 
+z
+" clip-path="url(#p4e728a7bd4)" style="fill: #c979a5"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="28.8" y="133.523822" transform="rotate(-0 28.8 133.523822)">Remove fitted routes</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="28.8" y="172.403822" transform="rotate(-0 28.8 172.403822)">PXQ + FD0</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="28.8" y="211.283822" transform="rotate(-0 28.8 211.283822)">Remaining changes</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="291.2892" y="151.465422" transform="rotate(-0 291.2892 151.465422)">+24.885</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="119.91528" y="190.345422" transform="rotate(-0 119.91528 190.345422)">+8.279</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #302b3c" x="77.9748" y="229.225422" transform="rotate(-0 77.9748 229.225422)">+4.215</text>
+   </g>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; fill: #302b3c" transform="translate(19.8 34.459531)">Two changes carried</text>
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; fill: #302b3c" transform="translate(19.8 57.409531)">89% of the measured gain</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #74637f" x="19.8" y="78.126281" transform="rotate(-0 19.8 78.126281)">Calibrated bank · 840 instances</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 317.627437)">Compared with the public-board control on one bank.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 331.127437)">PXQ + FD0 limits costly uploads and fixes feasibility.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #74637f" transform="translate(19.8 344.627437)">All gains are measured on this local bank.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4e728a7bd4">
+   <rect x="28.8" y="117.504" width="309.6" height="132.192"/>
+  </clipPath>
+ </defs>
+</svg>
