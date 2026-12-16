@@ -6,20 +6,24 @@ import Layout from '@/layouts/Layout.astro'
 import { getAllProjects } from '@/lib/data-utils'
 
 const allProjects = await getAllProjects()
-// Personal projects, in the order they are shown
-const order = [
-  'interview-platform',
+if (allProjects.find(({ id }) => id === 'seraphhq')?.data.link) {
+  throw new Error('Seraph HQ is private. Remove link from src/content/projects/seraphhq.md.')
+}
+
+// Filter the date-sorted collection without imposing a second display order.
+const personalIds = new Set([
   'clipfarm',
-  'icpc-huawei-scheduler',
-  'tsukiyomi',
   'cp-dashboard',
   'cp-solutions',
+  'icpc-huawei-agent-routing',
+  'icpc-huawei-scheduler',
+  'interview-platform',
   'nvim-configs',
+  'seraphhq',
   'tmux-config',
-]
-const projects = order
-  .map((id) => allProjects.find((p) => p.id === id))
-  .filter((p) => p !== undefined)
+  'tsukiyomi',
+])
+const projects = allProjects.filter(({ id }) => personalIds.has(id))
 ---
 
 <Layout>

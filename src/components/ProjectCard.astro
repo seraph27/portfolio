@@ -43,7 +43,7 @@ const zoom = project.data.imageZoom ?? 1
     project.data.image && (
       <button
         type="button"
-        class="project-img-btn ring-foreground/10 relative z-10 block aspect-[11/8] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg ring-1 sm:aspect-auto sm:w-64 sm:self-stretch"
+        class="project-img-btn ring-foreground/10 relative z-10 block aspect-[11/8] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg ring-1 sm:w-64 sm:self-center md:aspect-auto md:self-stretch"
         style={`background:${project.data.imageBg ?? '#fff'}`}
         aria-label={`Enlarge the ${project.data.name} image`}
       >
@@ -59,7 +59,12 @@ const zoom = project.data.imageZoom ?? 1
     )
   }
   <div class="flex min-w-0 grow flex-col">
-    <h3 class="font-display mb-1 text-lg leading-snug font-semibold">
+    <h3 class="font-display mb-1 flex items-center gap-2 text-lg leading-snug font-semibold">
+      {
+        project.data.logo && (
+          <Image src={project.data.logo} alt="" width={56} height={56} class="size-7 shrink-0 rounded-md object-contain" />
+        )
+      }
       {
         link ? (
           <a
@@ -71,6 +76,7 @@ const zoom = project.data.imageZoom ?? 1
             <span>{project.data.name}</span>
             <Icon
               name="lucide:arrow-up-right"
+              aria-hidden="true"
               class="text-osu ml-1 inline-block size-4 align-[-0.1em] opacity-70 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
             />
           </a>
