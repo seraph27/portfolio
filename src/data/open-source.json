@@ -3,9 +3,30 @@
     "name": "nuphos/nuphos",
     "url": "https://github.com/nuphos/nuphos",
     "description": "Open-source Grok Bot alternative for teams. Always-on bots that run on your Claude Code or Codex subscription, in chats your whole team can join.",
-    "stars": 993,
+    "stars": 1034,
     "avatar": "https://avatars.githubusercontent.com/u/335778169?v=4",
     "prs": [
+      {
+        "number": 6652,
+        "title": "feat(android): show conversation links in chat posts with their state",
+        "url": "https://github.com/nuphos/nuphos/pull/6652",
+        "state": "merged",
+        "date": "2026-12-16T03:15:17Z"
+      },
+      {
+        "number": 6654,
+        "title": "feat(android): open and close conversation folds and menus with motion",
+        "url": "https://github.com/nuphos/nuphos/pull/6654",
+        "state": "merged",
+        "date": "2026-12-15T21:13:56Z"
+      },
+      {
+        "number": 6670,
+        "title": "feat(android): count the posts that arrive below the jump-to-latest button",
+        "url": "https://github.com/nuphos/nuphos/pull/6670",
+        "state": "merged",
+        "date": "2026-12-15T20:15:04Z"
+      },
       {
         "number": 6651,
         "title": "feat(desktop): keep every image viewer control in one bottom bar",
@@ -68,27 +89,6 @@
         "url": "https://github.com/nuphos/nuphos/pull/6645",
         "state": "merged",
         "date": "2026-12-11T20:19:51Z"
-      },
-      {
-        "number": 6670,
-        "title": "feat(android): count the posts that arrive below the jump-to-latest button",
-        "url": "https://github.com/nuphos/nuphos/pull/6670",
-        "state": "open",
-        "date": "2026-12-11T14:07:59Z"
-      },
-      {
-        "number": 6654,
-        "title": "feat(android): open and close conversation folds and menus with motion",
-        "url": "https://github.com/nuphos/nuphos/pull/6654",
-        "state": "open",
-        "date": "2026-12-11T11:50:51Z"
-      },
-      {
-        "number": 6652,
-        "title": "feat(android): show conversation links in chat posts with their state",
-        "url": "https://github.com/nuphos/nuphos/pull/6652",
-        "state": "open",
-        "date": "2026-12-11T11:40:02Z"
       },
       {
         "number": 3968,
