@@ -1,0 +1,159 @@
+---
+title: 'Larping as a media studio to grow @level5esper to 15k'
+description: 'How I built Clipfarm Studio (Remotion, RVC, Fish Audio, Idea Lab) and wired Devin into cloud video production to grow @level5esper to 15.1k.'
+date: 2026-12-12
+tags: ['Clipfarm', 'Video Generation', 'Devin', 'Remotion', 'Case Study']
+authors: ['seraph']
+difficulties:
+  - rating: 6.8
+    mode: osu
+image: studio.png
+---
+
+I grew an Instagram account to **15.1k followers** by larping as anime girls explaining data structures, competitive programming, and breaking AI news. I did not cut a single timeline in Premiere or CapCut by hand.
+
+By day I'm a Founding Engineer at LunaBill (YC F25). By night I run [WhiteBox](https://whitebox.ac) and [@level5esper](https://instagram.com/level5esper). There is no realistic way to ship production healthcare infrastructure all day and still manually keyframe 60fps vertical reels, source screenshots, sync karaoke captions, and test three hook variants on Instagram Trials every night. So I larped as a full short-form media studio instead: I turned video production into a codebase (`clipfarm` → `clipfarm-x`), wrapped it in a desktop studio app, and wired [Devin](https://devin.ai) into cloud rendering and publishing so cuts can be reworked and shipped without touching my laptop.
+
+<figure class="my-6">
+  <video
+    src="/blog/clipfarm-studio/clipfarm-studio.mp4"
+    poster="/blog/clipfarm-studio/clipfarm-studio.webp"
+    controls
+    playsinline
+    preload="metadata"
+    class="w-full rounded-lg border border-border"
+  />
+  <figcaption class="mt-2 text-center text-xs text-muted-foreground">
+    Clipfarm Studio case study — script-to-render workflow, Devin cloud production, and @level5esper at 15.1k followers.
+  </figcaption>
+</figure>
+
+## From Minecraft parkour to custom Remotion scenes
+
+*July 31 – December 2026*
+
+The first commit of [`seraph27/clipfarm`](https://github.com/seraph27/clipfarm) landed on July 31, 2026 with a five-word message: *"Script in, vertical video out."* Version one was intentionally shameless: two anime characters arguing over Minecraft parkour, karaoke captions, meme overlays, and auto-placed risers.
+
+```markdown
+---
+title: Why NeetCode 150 Is Actually Hurting You
+slug: neetcode-150
+music: aria-math
+gameplay: parkour.mp4
+---
+
+kurisu: NeetCode {150|one fifty} is not a curriculum. It's a list.
+okabe: But everyone says to grind it. [meme: clueless-aware]
+kurisu: Then an interviewer moves one constraint. [sfx: impact]
+```
+
+The syntax stayed deliberately plain: `speaker: text`, `{shown|spoken}` pronunciation overrides so TTS doesn't butcher technical terms, and inline `[meme: name]` / `[sfx: name]` cues loosely matched against a shared asset library.
+
+Parkour brainrot got the pipeline running, but it hits a ceiling fast. On September 23, 2026, I deleted the parkour footage in the private successor repo (`seraph27/clipfarm-x`) and moved to `layout: reel`: one anime presenter teaching one idea or breaking one tech story inside a dedicated Remotion scene (`src/remotion/reels/<slug>.tsx`), backed by real page captures, animated diagrams, and beat-timed poses. Alongside reels, the same codebase renders 4:5 swipe decks (`layout: carousel`) and C++ algorithm visualizers (`layout: algo`) that synthesize their own pentatonic WAV audio on every compare, swap, and lock.
+
+Four months in, the "quick script" grew into a real production codebase:
+
+| Component | Scale in `clipfarm-x` |
+| --- | ---: |
+| Authored scripts (`scripts/*.clip.md`) | 147 |
+| Custom Remotion reel scenes (`src/remotion/reels/*.tsx`) | 109 |
+| Character library (`data/characters.json`) | 157 |
+| Cast voice entries (`data/cast.json`) | 165 |
+| Shared media assets in Studio | 3,363 |
+| Codebase (`src/`, `app/`, `tools/`, `py/`) | ~190k lines |
+
+## The video generation pipeline
+
+Every format converges on one rule: **`build/<slug>/timeline.json` is the only contract between build and render.** Remotion never touches TTS APIs, whisper, or ffmpeg; it only paints `timeline.json`.
+
+1. **Perform.** New reels buy narration from Fish Audio, and local Faster Whisper aligns word timings onto the authored captions. Older cast entries use ElevenLabs `/with-timestamps`, which returns per-character timings directly. Every line is cached in `build/.tts-cache/` keyed by model, voice, prosody, and exact text — so re-cutting visuals, moving a cue, or adjusting playback speed costs $0.
+2. **Repaint.** Optional RVC converts timbre to a character's voice without changing duration, grouped by model into one subprocess per build (~10s checkpoint load, ~1s per line). If RVC is unavailable, raw source audio falls through cleanly.
+3. **Assemble.** `ffmpeg` concatenates lines with gaps, normalizes loudness to `-14 LUFS` / `-1 dBTP`, auto-places risers so their measured RMS peak (`1.88s` into the file) hits the silence before a beat, and writes `timeline.json`.
+4. **Render fast, verify cheap.** A full 1080×1920 60fps master renders at ~13 fps on an M4 (several minutes for a long reel). Waiting ten minutes to check if a caption collides with a card kills iteration, so almost every edit goes through three cheaper loops first:
+   - `npm run strip -- <slug> 33.4-35.3` draws a contact sheet of just those seconds in ~6 seconds.
+   - `npm run preview -- <slug> --patch 33.4-35.3` re-renders only that slice into the existing preview in ~10 seconds (`--audio` re-mixes sound only; `--lines a-b` renders half-scale at ~70 fps).
+   - `npm run check:video -- <slug>` audits the *encoded MP4*, not the React code: `ffmpeg` checks black/frozen frames, loudness, and true peak; caption word onsets are checked against voice onset; and `tesseract` OCR flags clipped text, contrast below `3:1`, and any text sitting inside Instagram or TikTok's UI dead zones (below `y = 1670` or past `x = 950`).
+
+```bash
+npm run build -- scripts/flash-attention.clip.md   # narration + timeline.json only
+npm run strip -- flash-attention 12.0-16.0         # ~6s contact sheet
+npm run check:video -- flash-attention             # ffmpeg + tesseract audit on the MP4
+```
+
+## Turning taste into software: Studio, corrections, and Idea Lab
+
+CLI scripts were fine for ten reels. By reel fifty, the bottleneck wasn't rendering — it was editorial taste and review friction.
+
+I wrapped the pipeline into **Clipfarm Studio**, a signed macOS Electron app (`app/`, `npm run desktop:package`) with a Gallery, autosaving Script editor, Timeline, Character/Asset libraries, Buffer Calendar, and an embedded reel chat. In the Script view, dragging over a phrase drops inline review markup straight into the `.clip.md` file: `[[locked words]]` that agents are forbidden from rewriting, `[[phrase|note]]` comments, and `{old ~> new}` suggestions — all stripped before TTS sees the text so marking up a draft never invalidates the narration cache.
+
+Every time I rejected a cut, the reel chat logged it to `data/quality/corrections.json` (**153 recorded corrections** across script, visual, layout, teaching, motion, and voice). Standing corrections graduate into a 48KB `docs/editing-baseline.md` that every future reel run reads before touching a scene.
+
+The same feedback loop went into topic selection. **Idea Radar** (`app/idea-radar.ts`) scans lab blogs, papers, Hacker News, YouTube, anime feeds, and watched X accounts. **Idea Lab** (`app/idea-lab.ts`) pitches across five lanes — breaking AI news, educational, X repost carousels, entertainment, and my own work — and filters candidates through a separate judge pass.
+
+Before trusting the judge, I backtested it (`npm run lab:backtest`) on **129 settled Instagram posts** with strict 20- and 40-post temporal holdouts (46 agent calls across 10 arms):
+
+- **Predicting saves beat predicting views.** Asking the judge for saves hit Spearman `0.35` on the 20-post holdout and `0.45` on the 40-post holdout (and ranked views at `0.28` / `0.26`), outperforming a judge asked directly for views (`0.12` / `0.24`).
+- **A taste brief beat nearest-neighbor retrieval.** Retrieving the closest past winners and losers collapsed correlation to `-0.13` / `-0.03` because word overlap pulled fresh breaking-news reels toward older AI news reels that had flopped.
+- **Historical judges miss new winner formats.** Every arm ranked two breaking lab-result reels — including an OpenAI matrix-multiplication preprint reel (`14.5×` median) and a `62.7×` median breakout — underneath routine DSA lessons. To counter that, 20% of lab slots use **Beta-posterior Thompson sampling** across 13 categories to force exploration.
+
+## Moving production to the cloud with Devin
+
+Clipfarm itself was built iteratively on my Mac with coding agents (Claude Code and Codex) running inside parallel git worktrees with copy-on-write APFS media clones (`src/worktree-media.ts`). The catch was obvious: the moment I closed my laptop, production stopped.
+
+I moved the production loop to **Devin** so cloud sessions and persistent bots could pick up reel revisions, voice swaps, and publishing end-to-end.
+
+### 1. Unlocking cloud renders (`seraph27/clipfarm-x#67`)
+
+A fresh clone of `clipfarm-x` couldn't render any recent reel in the cloud because `public/assets/` and `build/.tts-cache/` were gitignored on my Mac — gigabytes of character art, memes, SFX, and already-paid narration lines.
+
+A Devin session built `npm run media:pull` and `npm run media:push` (`tools/media.ts`), syncing the media library and narration cache through a private GitHub release (`media-library`) with generational manifests, validated tar extraction, and scoped read tokens (`CLIPFARM_MEDIA_TOKEN`), paired with `RENDER_GL=swangle` for GPU-less Linux Remotion renders. From a clean VM, Devin can now clone `clipfarm-x`, pull the cached voices and assets, and render 1080p/60fps reels without touching Local Hands.
+
+### 2. Cloud bots in the editing and publishing loop
+
+With cloud media and secrets (`FISH_API_KEY`, `ELEVENLABS_API_KEY`) wired in, I split recurring operations across persistent Devin bots — **Makise Kurisu** (chief of staff) and **Hori** (video editor) — that dispatch child sessions per reel.
+
+A concrete run from December 10, 2026: my `haru-duplex` trial reel was pulling strong engagement on Instagram Trials, except the demucs-cloned voice sounded rough, while a separate gambling reel flopped. In one handoff:
+
+1. Devin inspected the `haru-duplex` worktree, diagnosed the voice issue (`yui-dub-drama` fast-mode clone from separated trailer audio), and surfaced two already-cached clean Fish Audio auditions (`yui-drama-en`) at **$0 TTS spend**.
+2. Once I picked Public Yui Drama 3, Devin synthesized cut 12 and rendered a full 1080×1920 60fps cut (`68.23s`).
+3. I asked to *"show more of the tsundere clip."* Devin extended the showcase from `3.38s` to `10.10s` — again reusing the cached narration for $0 — re-rendered (`74.95s`), removed the closing laugh emoji on my final note, and published the approved cut straight to `@level5esper` on Instagram via Buffer/Aside while another session shelved the underperforming gambling reel.
+
+That's the actual win: I give three one-line notes from chat, and Devin handles the voice swap, timeline edit, 1080p Remotion render, and Buffer/Instagram publish.
+
+## What happened to `@level5esper`
+
+In the November 6, 2026 Buffer performance snapshot alone (`2026-07-20` through `2026-11-06`), **162 Instagram posts** generated **2,205,458 views**, **52,847 shares**, and **42,872 saves**:
+
+| Post | Format | Views | Shares | Saves | Date |
+| --- | --- | ---: | ---: | ---: | --- |
+| [Roxy teaches you the Big O Notation](https://instagram.com/p/Dd_ExP0nMJG) | Carousel | 156,873 | 4,366 | 2,998 | 2026-10-02 |
+| [NeetCode critique](https://instagram.com/p/DeBmpnWlqfP) | Carousel | 126,836 | 1,043 | 1,583 | 2026-10-03 |
+| [Say these things in your next interview](https://instagram.com/reel/DdUEl_3kc0y) | Reel | 116,889 | 6,579 | 484 | 2026-09-15 |
+| [Relearn DSA from zero (NOT NeetCode 150)](https://instagram.com/reel/DdecbsEnSGo) | Reel | 115,823 | 2,402 | 4,977 | 2026-09-19 |
+| [Addressing the NeetCode defenders](https://instagram.com/p/DeF8Rb6mvI-) | Carousel | 113,826 | 1,199 | 3,232 | 2026-10-05 |
+| [Frieren teaches you recursion](https://instagram.com/p/DeKqcjDj_rP) | Carousel | 74,915 | 1,383 | 947 | 2026-10-06 |
+| [Emilia Teaches: Binary Search!!](https://instagram.com/reel/DdEpzFaCj4A) | Reel | 72,953 | 4,947 | 977 | 2026-09-09 |
+
+Follower growth accelerated once the studio cadence and Trial Reel hook testing compounded: **8,536 Instagram followers** on November 7, 2026 (native profile snapshot) to **15.1k followers** by December 10, 2026 — nearly doubling in a month — while feeding signups into the 20k+ [WhiteBox](https://whitebox.ac) community.
+
+One honest caveat: TikTok gave almost every mirrored post around 100 views. Instagram — specifically Trial Reels for hook testing and 4:5 educational/opinion carousels — did essentially all of the lifting.
+
+## What actually made it work
+
+Most "AI video generator" demos fail because they try to one-shot pixels from a prompt and leave you with nothing you can actually edit. Four boring engineering choices carried Clipfarm:
+
+1. **One deterministic contract (`timeline.json`).** Separating speech synthesis, timing alignment, and Remotion rendering lets agents inspect and fix timing bugs in JSON without re-rendering video or re-buying audio.
+2. **Sub-10-second verification loops.** `strip`, `--patch`, and `check:video` give both humans and agents fast, objective feedback on the *rendered MP4* (including OCR against Instagram's button safe zones).
+3. **Aggressive TTS caching.** Keying `build/.tts-cache/` on voice + exact line text turns visual iteration and re-cutting into a $0 loop.
+4. **Cloud-synced media for Devin.** Once the media library and narration cache lived in a private GitHub release, Devin stopped being a code-only assistant and became an actual cloud video editor that can rework and publish cuts from a one-line message.
+
+<details>
+<summary>Sources and measurement notes</summary>
+
+- Public legacy repository: [`seraph27/clipfarm`](https://github.com/seraph27/clipfarm) (initial commit `48df503`, July 31, 2026).
+- Private active studio repository: `seraph27/clipfarm-x` (cloud media sync landed in PR `#67`, December 10, 2026).
+- Instagram post totals (`2,205,458` views, `52,847` shares, `42,872` saves across `162` posts) come from the Buffer learning snapshot collected November 7, 2026 (`2026-07-20` to `2026-11-06`); posts published after November 6 (including the `14.5×` and `62.7×` median breaking reels cited in the December 1 Idea Lab backtest) are additional.
+- Follower checkpoints: `8,536` recorded in the November 7, 2026 native Instagram profile snapshot; `15.1k` recorded on [seraph.tw](/projects) on December 10, 2026.
+- Live accounts: [Instagram `@level5esper`](https://instagram.com/level5esper), [YouTube `@level5esper`](https://youtube.com/@level5esper), [TikTok `@level5esper_`](https://tiktok.com/@level5esper_).
+
+</details>
