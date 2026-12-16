@@ -48,6 +48,7 @@ const projects = defineCollection({
       name: z.string(),
       description: z.string(),
       tags: z.array(z.string()),
+      logo: image().optional(),
       image: image().optional(),
       // Card pictures fill an 11:8 frame. `imageFocus` is the point that stays
       // in view (CSS position, e.g. '50% 20%') and `imageZoom` magnifies around

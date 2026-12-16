@@ -1,6 +1,6 @@
 ---
 name: 'Edge-Cloud LLM Inference Scheduler'
-description: 'C++ online scheduler for disaggregated LLM serving, built for the ICPC 2026 Online Challenge (Huawei). 3rd of 4,428 in the final standings, scoring 15,373.711 on 20 hidden tests.'
+description: 'C++ online scheduler for disaggregated LLM serving, built for ICPC 2026 Online Challenge 1. It placed 3rd of 4,428 in the final standings with 15,373.711 points across 20 hidden tests.'
 tags: ['C++', 'Scheduling', 'LLM Inference', 'Optimization']
 image: '../../../public/static/work/icpc-standings-card.png'
 link: 'https://seraph.tw/blog/icpc-huawei-2026'
