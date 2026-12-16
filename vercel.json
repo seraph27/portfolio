@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "pr-assets": false,
+      "fix/skip-pr-assets-preview": false
+    }
+  }
+}
