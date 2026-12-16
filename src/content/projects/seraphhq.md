@@ -1,9 +1,10 @@
 ---
-name: 'SeraphHQ'
-description: 'My software studio builds Seraph for Mac and Chrome. It can explain what is on screen and turn a task you demonstrate into a routine it can repeat. It also fills out forms and teaches inside Blender, with memory that carries across tasks.'
-tags: ['macOS', 'Chrome', 'AI Agents', 'Automation']
-image: '../../../public/static/work/seraphhq.webp'
+name: 'Seraph HQ'
+description: 'I built Seraph HQ to run my private cloud from my phone. I can dispatch four coding agents across three machines, steer live sessions and monitor ClipFarm renders. I also built a space for friends with synced watch parties, games and a local AI chat.'
+tags: ['Node.js', 'SQLite', 'Discord', 'SSE']
+logo: '../../../public/static/work/seraphhq-icon.svg'
+image: '../../../public/static/work/seraphhq-dashboard.jpg'
 imageFit: 'contain'
-link: 'https://seraphhq.com/'
-startDate: 2026-03-31
+imageBg: '#09090b'
+startDate: 2026-12-14
 ---

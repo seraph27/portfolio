@@ -6,6 +6,10 @@ import Layout from '@/layouts/Layout.astro'
 import { getAllProjects } from '@/lib/data-utils'
 
 const allProjects = await getAllProjects()
+if (allProjects.find(({ id }) => id === 'seraphhq')?.data.link) {
+  throw new Error('Seraph HQ is private. Remove link from src/content/projects/seraphhq.md.')
+}
+
 // Personal projects, in the order they are shown
 const order = [
   'interview-platform',
