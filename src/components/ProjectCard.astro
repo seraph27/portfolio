@@ -43,7 +43,7 @@ const zoom = project.data.imageZoom ?? 1
     project.data.image && (
       <button
         type="button"
-        class="project-img-btn ring-foreground/10 relative z-10 block aspect-[11/8] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg ring-1 sm:aspect-auto sm:w-64 sm:self-stretch"
+        class="project-img-btn ring-foreground/10 relative z-10 block aspect-[11/8] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg ring-1 sm:w-64 sm:self-center md:aspect-auto md:self-stretch"
         style={`background:${project.data.imageBg ?? '#fff'}`}
         aria-label={`Enlarge the ${project.data.name} image`}
       >
