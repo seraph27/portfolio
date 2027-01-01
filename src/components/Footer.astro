@@ -22,8 +22,15 @@ const { width = 'max-w-3xl' } = Astro.props
     <span>☆</span>
     <span>seraph</span>
     <span>©</span>
-    <span>{new Date().getFullYear()}</span>
+    <span data-footer-year>{new Date().getFullYear()}</span>
     <span>☆</span>
   </div>
   <SocialIcons links={SOCIAL_LINKS} />
 </footer>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const year = document.querySelector('[data-footer-year]')
+    if (year) year.textContent = String(new Date().getFullYear())
+  })
+</script>
